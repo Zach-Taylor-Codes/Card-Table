@@ -1,0 +1,11 @@
+CARD TABLE - Home Screen version (no Mac, no Apple developer fee, does not expire)
+
+1. Put this folder on any web host that gives you an https address,
+   such as GitHub Pages or Netlify.
+2. On her iPhone or iPad, open that address in Safari.
+3. Tap the Share button, then "Add to Home Screen", then Add.
+4. Open it once from the new icon while online. After that it works without internet.
+
+It opens full screen with its own icon, like any other app.
+Font: based on Atkinson Hyperlegible Next, SIL Open Font License 1.1 (openfontlicense.org),
+with a plain zero in place of the slashed one.
