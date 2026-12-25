@@ -43,7 +43,7 @@ h1,h2,h3,p{margin:0}
 .c.new,.c.won{box-shadow:0 0 0 5px var(--gold)}
 .glow{box-shadow:0 0 0 5px var(--gold)!important;animation:glow 1.1s infinite alternate}
 @keyframes glow{to{box-shadow:0 0 0 5px var(--gold),0 0 16px 9px #ffd447aa}}
-.c.in{animation:in .28s ease-out}
+.c.in{animation:in .45s ease-out}
 @keyframes in{from{transform:scale(1.25);opacity:.2}}
 /* home */
 .home{min-height:100dvh;padding-bottom:calc(1rem + env(safe-area-inset-bottom))}
@@ -95,6 +95,16 @@ h1,h2,h3,p{margin:0}
 @media(max-height:700px){.pad .b{min-height:2.5rem}.pad{gap:.35rem}}
 @media(max-width:699px){.euchre .hand{--n:4!important;--w:min(calc((100vw - 1rem)/4 - 6px),5rem,7.8dvh)}}
 @media(max-width:699px) and (max-height:760px){.euchre .hand{--n:8!important;--w:calc((100vw - 1rem)/8 - 6px)}.euchre:has(.pad) .scores{display:none}.euchre .seat span{white-space:nowrap;font-size:.8rem}}
+.spot{position:relative}.spot em{position:absolute;z-index:3;left:50%;bottom:-1rem;transform:translateX(-50%);background:var(--gold);color:var(--ink);font:800 .85rem/1.2 inherit;font-family:inherit;font-style:normal;border-radius:.4rem;padding:.05rem .5rem;box-shadow:0 0 0 2px #0b2340}
+.spot.p2 em{bottom:auto;top:-1.15rem}.trick{padding-block:1.2rem .9rem!important}@media(max-height:900px) and (min-width:700px),(max-height:760px){.trick{--w:min(20vw,5.6rem,7.2dvh)}}
+@media(min-width:700px) and (max-height:900px){.play:has(.pad) .hand{--w:min(calc((min(100vw,52rem) - 1rem)/var(--n) - 6px),7.6dvh)}.play:has(.pad) .scores{display:none}}
+.seat small{display:block;font-size:min(.82rem,3.7vw);white-space:nowrap}
+.bar .side{display:none}@media(min-width:600px){.bar .side{display:block;flex:1}}
+@media(max-width:400px){.xl .bar .b{padding:.2rem .4rem}}
+.log{border-top:3px solid var(--red);padding-top:.5rem}.sheet .log h3{border:0;padding:0;margin:0 0 .2rem;font-size:1.1rem}
+.log ul{margin:0;padding:0;list-style:none}.log li{padding:.25rem 0;border-bottom:1px solid #c9d8e8}.log li:last-child{border:0}
+.chip{display:inline-flex;align-items:center;gap:.1em;border:2px solid #5b88b8;border-radius:.3em;padding:0 .25em;font-weight:800;color:#101820;vertical-align:middle;line-height:1.25}.chip .pip{width:.9em;height:.9em}.chip.s1,.chip.s3{color:var(--red)}
+.stay{position:sticky;bottom:0;box-shadow:0 0 0 .6rem #fff,0 3rem 0 .6rem #fff}
 /* solitaire */
 .kl{--w:min(calc((min(100vw,52rem) - 1rem - 24px)/7),13dvh);flex:1;display:flex;flex-direction:column;gap:.7rem;min-height:15rem;align-items:center}
 .kt,.kb{display:grid;grid-template-columns:repeat(7,var(--w));gap:4px}
@@ -151,7 +161,7 @@ const NUM = n => ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven',
 /* ---------- saved things ---------- */
 const KEY = 'card-table-1';
 const DEF = {
-  size: 'large', taps: 2, speed: 'normal',
+  size: 'large', taps: 2, speed: 'normal', trick: 'auto',
   cMin: 2, cNT: 'same', cCalls: 'all', cStick: false, cEnd: 'hands',
   kDraw: 1, hTo: 100, sTo: 250
 };
@@ -169,6 +179,14 @@ const stat = (g, won) => { const t = store.stats[g] ||= { w: 0, n: 0 }; t.n++; i
 const wonLine = g => { const t = store.stats[g]; return t ? `Games won: ${t.w} of ${t.n}` : ''; };
 
 let cur = null, G = null, sheet = null, note = '', timer = 0;
+
+/* ---------- the log ---------- */
+// G.log is a list of [heading, lines]. In a line, [29] stands for card 29 and {1} for the hearts symbol.
+const group = t => { (G.log ||= []).push([t, []]); if (G.log.length > 150) G.log.shift(); };
+const log = t => { if (!G.log?.length) group('This hand'); G.log[G.log.length - 1][1].push(t); };
+const lc = cs => cs.map(c => `[${c}]`).join(' and ');
+const signed = n => (n > 0 ? '+' : '') + n;
+const logSum = () => { log(`${G.sum.head}.`.replace(/([!?.])\.$/, '$1')); for (const x of G.sum.rows) log(x[1] === null ? `${x[0]}: ${x[2]} won` : `${x[0]}: ${signed(x[1])}, now ${x[2]}`); };
 
 /* ---------- trick games: shared rules ---------- */
 const suit = (c, G) => G.bow && G.trump < 4 && R(c) === 11 && S(c) === (G.trump + 2) % 4 ? G.trump : S(c);
@@ -191,6 +209,8 @@ const order = (h, G) => h.sort((a, b) => {
   return g(a) - g(b) || val(b, G) - val(a, G) || a - b;
 });
 function lay(p, c) {
+  if (!G.trick.length) group(`Hand ${G.hand || G.round || 1}, trick ${sum(G.tricks) + 1}`);
+  log(`${NAME[p]} ${G.trick.length ? 'played' : 'led'} [${c}]`);
   drop(G.h[p], c); G.trick.push({ p, c }); G.played.push(c); G.sel = null;
   if (G.trick.length === size(G)) G.done = true; else G.turn = nextP(p, G);
 }
@@ -231,21 +251,22 @@ function partnerBot(p, G, L) {
 const trickAuto = g => {
   if (G.phase !== 'play') return null;
   if (G.done) return { wait: 1.9, go() {
-    const w = best(G); G.tricks[w.p]++; if (g.took) g.took(w.p, G.trick.map(t => t.c));
+    const w = best(G); G.tricks[w.p]++; log(`<b>${NAME[w.p]} took the trick</b>`); if (g.took) g.took(w.p, G.trick.map(t => t.c));
     G.turn = w.p; G.trick = []; G.done = false;
-    if (!G.h[w.p].length) g.score();
+    if (!G.h[w.p].length) { g.score(); group(`Hand ${G.hand || G.round || 1}, result`); logSum(); }
   } };
   if (G.turn) return { wait: 1, go() { lay(G.turn, g.bot(G.turn)); } };
   return null;
 };
 const deal = (d, n) => [0, 1, 2, 3].map(i => d.slice(i * n, i * n + n));
+const ONE = ['a spade', 'a heart', 'a club', 'a diamond'];
 const playMsg = g => {
-  if (G.done) { const w = best(G).p; return w ? `${NAME[w]} takes the trick.` : 'You take the trick!'; }
-  if (G.turn) return `${NAME[G.turn]} is playing…`;
+  if (G.done) { const w = best(G).p, more = G.h[w].length; return w ? `${NAME[w]} takes the trick${more ? ' and leads next' : ''}.` : `You take the trick!${more ? ' You lead next.' : ''}`; }
+  const led = G.trick.length ? suit(G.trick[0].c, G) : null, who = led === null ? '' : `${NAME[G.trick[0].p]} led ${SUIT[led]}. `;
+  if (G.turn) return led === null ? `${NAME[G.turn]} leads this trick…` : `${who}${NAME[G.turn]} is playing…`;
   if (G.sel != null) return `Tap the ${say(G.sel)} again to play it.`;
-  if (!G.trick.length) return 'Your turn. You lead: play any lit card.';
-  const led = suit(G.trick[0].c, G), L = g.legal(0);
-  return suit(L[0], G) === led ? `Your turn. Follow with ${SUIT[led]}.` : `Your turn. You have no ${SUIT[led]}, so play any lit card.`;
+  if (led === null) return 'You lead this trick. Play any lit card.';
+  return who + (suit(g.legal(0)[0], G) === led ? `Play ${ONE[led]}.` : 'You have none, so play any lit card.');
 };
 
 /* ---------- Bid Euchre, Ontario style: two decks of jack to ace, 8 cards each ---------- */
@@ -265,6 +286,7 @@ const euchre = {
     Object.assign(G, { all, h: deal(shuffle([...all]), 8), trick: [], played: [], tricks: [0, 0, 0, 0], trump: 9, bow: true, out: null, done: false,
       bid: null, calls: ['', '', '', ''], asked: 0, phase: 'bid', sel: null, pick: null, pass: [], need: 0, gift: [], shout: false });
     G.dealer = (G.dealer + 1) % 4; G.turn = (G.dealer + 1) % 4; G.hand++; order(G.h[0], G);
+    group(`Hand ${G.hand}, bidding`); log(`${NAME[G.dealer]} dealt`);
   },
   worth(h, t) { // rough number of tricks this hand takes by itself with t as trump
     const g = { bow: true, trump: t }, n = r => h.filter(c => R(c) === r).length;
@@ -292,21 +314,24 @@ const euchre = {
   say(p, b) {
     G.asked++; G.pick = null; G.calls[p] = b ? (b.call != null ? CALL[b.call][0] : b.n + ' ' + (b.t < 4 ? pip(b.t) : 'no trump')) : 'Pass';
     if (b) G.bid = { p, ...b };
+    log(!b ? `${NAME[p]} passed` : b.call != null ? did(G.bid) : `${NAME[p]} bid ${b.n} ${b.t < 4 ? `{${b.t}} ${SUIT[b.t]}` : 'no trump'}`);
     G.turn = (p + 1) % 4; if (G.asked < 4) return;
-    if (!G.bid) { G.phase = 'redeal'; return; }
+    if (!G.bid) { G.phase = 'redeal'; log('Everyone passed, so the cards were dealt again'); return; }
+    log(`<b>${NAME[G.bid.p]} won the bid</b>`);
     G.turn = G.bid.p; if (G.bid.call != null) G.phase = 'trump'; else this.name(G.bid.t);
   },
   name(t) {
     G.trump = t < 4 ? t : 9; G.kind = t; G.bid.t = t; order(G.h[0], G); G.pass = [];
     if (G.bid.call == null) return this.go();
+    log(`${NAME[G.bid.p]} chose ${t < 4 ? `{${t}} ${SUIT[t]}` : 'no trump'}`);
     G.out = (G.bid.p + 2) % 4; G.need = CALL[G.bid.call][1];
     if (G.need) G.phase = 'toss'; else this.go();
   },
   go() { G.phase = 'play'; G.turn = G.bid.p; G.shout = true; G.need = 0; G.pass = []; },
   low2(p) { return [...G.h[p]].sort((a, b) => val(a, G) - val(b, G)).slice(0, G.need); },
   high2(p) { return [...G.h[p]].sort((a, b) => val(b, G) - val(a, G)).slice(0, G.need); },
-  toss(p, cs) { cs.forEach(c => drop(G.h[p], c)); G.pass = []; G.phase = 'give'; G.turn = G.out; },
-  give(p, cs) { const b = G.bid.p; cs.forEach(c => { drop(G.h[p], c); G.h[b].push(c); }); G.gift = b ? [] : [...cs]; order(G.h[0], G); this.go(); },
+  toss(p, cs) { log(p ? `${NAME[p]} discarded ${tc(cs.length)}` : `You discarded ${lc(cs)}`); cs.forEach(c => drop(G.h[p], c)); G.pass = []; G.phase = 'give'; G.turn = G.out; },
+  give(p, cs) { const b = G.bid.p; log(b && p ? `${NAME[p]} gave ${NAME[b]} ${tc(cs.length)}` : `${NAME[p]} gave ${b ? NAME[b] : 'you'} ${lc(cs)}`); cs.forEach(c => { drop(G.h[p], c); G.h[b].push(c); }); G.gift = b ? [] : [...cs]; order(G.h[0], G); this.go(); },
   legal: p => follow(G.h[p], G),
   bot(p) {
     const L = this.legal(p);
@@ -362,7 +387,7 @@ const euchre = {
     if (G.phase === 'give') return p ? `${who} is choosing ${G.need > 1 ? 'cards' : 'a card'} to give…` : n ? `Rose chose ${TR[G.kind].toLowerCase()}. Give her your best ${cards}.` : 'Ready to give these to Rose.';
     if (G.shout && p) return `${did(G.bid)}${G.bid.call != null ? ' in ' + TR[G.kind].toLowerCase() : ''}. ${who} leads.`;
     if (G.out === 0 && G.phase === 'play' && !G.done) return 'Rose is playing alone. Sit back and watch.';
-    if (!p && !G.played.length && G.gift.length && G.sel == null) return `Rose gave you the ${G.gift.map(say).join(' and the ')}. You lead.`;
+    if (!p && !G.played.length && G.gift.length && G.sel == null) return chips(`Rose gave you ${lc(G.gift)}. You lead.`);
     return playMsg(this);
   },
   panel() {
@@ -399,6 +424,7 @@ const euchre = {
       'You can match your own house rules in Settings.'];
   }
 };
+const tc = n => n === 1 ? 'a card' : `${NUM(n)} cards`;
 const tk = n => n === 1 ? '1 trick' : n + ' tricks';
 function cardHint(g) { const c = g.bot(0); G.sel = store.set.taps === 2 ? c : null; return `Try the ${say(c)}.`; }
 
@@ -410,6 +436,7 @@ const spades = {
     const all = deck(2, 14);
     Object.assign(G, { all, h: deal(shuffle([...all]), 13), trick: [], played: [], tricks: [0, 0, 0, 0], trump: 0, bids: [null, null, null, null], out: null, done: false, phase: 'bid', sel: null });
     G.dealer = (G.dealer + 1) % 4; G.turn = (G.dealer + 1) % 4; order(G.h[0], G);
+    G.hand = (G.hand || 0) + 1; group(`Hand ${G.hand}, bidding`); log(`${NAME[G.dealer]} dealt`);
   },
   botBid(p) {
     const h = G.h[p]; let e = 0;
@@ -420,7 +447,7 @@ const spades = {
     }
     return Math.max(1, Math.min(13, Math.round(e)));
   },
-  call(p, b) { G.bids[p] = b; G.turn = (p + 1) % 4; if (G.bids.every(x => x !== null)) { G.phase = 'play'; G.turn = (G.dealer + 1) % 4; } },
+  call(p, b) { G.bids[p] = b; log(`${NAME[p]} bid ${b || 'nil'}`); G.turn = (p + 1) % 4; if (G.bids.every(x => x !== null)) { G.phase = 'play'; G.turn = (G.dealer + 1) % 4; } },
   legal(p) {
     const h = G.h[p]; if (G.trick.length) return follow(h, G);
     const o = h.filter(c => S(c)); return G.played.some(c => S(c) === 0) || !o.length ? h : o;
@@ -475,6 +502,7 @@ const hearts = {
   },
   swap() {
     const x = [0, 1, 2, 3].map(p => p ? this.botPass(p) : G.pass);
+    const from = (4 - G.dir) % 4; group(`Hand ${G.round}, passing`); log(`You passed ${x[0].map(c => `[${c}]`).join(' ')} to ${NAME[G.dir]}`); log(`${NAME[from]} passed you ${x[from].map(c => `[${c}]`).join(' ')}`);
     x.forEach((cs, p) => cs.forEach(c => drop(G.h[p], c)));
     x.forEach((cs, p) => G.h[(p + G.dir) % 4].push(...cs));
     G.pass = []; order(G.h[0], G); this.go();
@@ -541,6 +569,7 @@ const eights = {
     const top = stock.splice(i, 1)[0];
     Object.assign(G, { h, stock, pile: [top], suit: S(top), turn: G.first, phase: 'play', trump: 9, drew: false, idle: 0, sel: null, said: '' });
     G.first = (G.first + 1) % 4; order(G.h[0], G);
+    G.hand = (G.hand || 0) + 1; group(`Hand ${G.hand}`); log(`The first card was [${top}]`);
   },
   top: () => G.pile[G.pile.length - 1],
   ok(c) { return R(c) === 8 || S(c) === G.suit || R(c) === R(this.top()); },
@@ -548,17 +577,18 @@ const eights = {
   put(p, c, s) {
     drop(G.h[p], c); G.pile.push(c); G.suit = s ?? S(c); G.idle = 0; G.sel = null; G.drew = false;
     G.said = `${NAME[p]} played the ${say(c)}${R(c) === 8 ? ` and chose ${SUIT[G.suit]}` : ''}.`;
+    log(`${NAME[p]} played [${c}]${R(c) === 8 ? ` and chose {${G.suit}} ${SUIT[G.suit]}` : ''}`);
     if (!G.h[p].length) this.finish(p); else G.turn = (p + 1) % 4;
   },
   finish(p) {
     G.wins[p]++; stat('eights', !p); G.phase = 'end'; G.win = p;
-    G.sum = { head: p ? `${NAME[p]} is out of cards` : 'You win!', line: 'Hands won so far:', rows: G.wins.map((w, i) => [NAME[i], null, w]) };
+    G.sum = { head: p ? `${NAME[p]} is out of cards` : 'You win!', line: 'Hands won so far:', rows: G.wins.map((w, i) => [NAME[i], null, w]) }; logSum();
   },
   take(p) {
     if (!G.stock.length && G.pile.length > 1) { const t = G.pile.pop(); G.stock = shuffle(G.pile); G.pile = [t]; }
     const c = G.stock.pop();
     if (c != null) { G.h[p].push(c); if (!p) order(G.h[0], G); }
-    G.drew = true; G.said = `${NAME[p]} drew a card.`;
+    G.drew = true; G.said = `${NAME[p]} drew a card.`; log(c == null ? `${NAME[p]} had no card to draw` : p ? `${NAME[p]} drew a card` : `You drew [${c}]`);
     if (c == null || !this.ok(c)) this.skip(p, c); else if (!p) note = `You drew the ${say(c)}. You can play it.`;
   },
   skip(p, c) {
@@ -607,9 +637,10 @@ const gin = {
   deal() {
     const d = shuffle(deck(1, 13)); G.dealer = 1 - G.dealer;
     Object.assign(G, { h: [d.slice(0, 10), d.slice(10, 20)], pile: [d[20]], stock: d.slice(21), turn: 1 - G.dealer, phase: 'draw', sel: null, took: null, fresh: null, said: '' });
+    G.hand = (G.hand || 0) + 1; group(`Hand ${G.hand}`); log(`The first card on the pile was [${d[20]}]`);
   },
   top: () => G.pile[G.pile.length - 1],
-  draw(p, up) { const c = up ? G.pile.pop() : G.stock.pop(); G.h[p].push(c); G.took = up ? c : null; G.fresh = c; G.phase = 'discard'; if (p) G.said = up ? `Rose took the ${say(c)}. ` : 'Rose drew from the deck. '; },
+  draw(p, up) { const c = up ? G.pile.pop() : G.stock.pop(); G.h[p].push(c); G.took = up ? c : null; G.fresh = c; G.phase = 'discard'; log(up ? `${NAME[p * 2]} took [${c}] from the pile` : p ? 'Rose drew from the deck' : `You drew [${c}] from the deck`); if (p) G.said = up ? `Rose took the ${say(c)}. ` : 'Rose drew from the deck. '; },
   best(p) { // best discard
     const o = G.h[p].filter(c => c !== G.took).map(c => [arrange(without(G.h[p], c)).pts, c]);
     return o.sort((a, b) => a[0] - b[0] || worthOf(b[1]) - worthOf(a[1]))[0];
@@ -618,8 +649,9 @@ const gin = {
   toss(p, c, knock) {
     drop(G.h[p], c); G.pile.push(c); G.sel = null; G.took = null; G.fresh = null;
     if (p) G.said += `Rose threw away the ${say(c)}. `;
-    if (knock) return this.showdown(p);
-    if (G.stock.length <= 2) { G.phase = 'end'; G.sum = { head: 'Nobody wins this hand', line: 'The deck ran out, so there is no score.', rows: this.rows([0, 0]) }; return; }
+    log(`${NAME[p * 2]} threw away [${c}]`);
+    if (knock) { log(`<b>${NAME[p * 2]} ${arrange(G.h[p]).pts ? 'knocked' : 'called gin'}</b>`); this.showdown(p); logSum(); return; }
+    if (G.stock.length <= 2) { G.phase = 'end'; G.sum = { head: 'Nobody wins this hand', line: 'The deck ran out, so there is no score.', rows: this.rows([0, 0]) }; logSum(); return; }
     G.turn = 1 - p; G.phase = 'draw'; if (!p) G.said = '';
   },
   rows: d => [['You', d[0], G.score[0]], ['Rose', d[1], G.score[1]]],
@@ -722,7 +754,7 @@ const klondike = {
   ready: () => G.phase === 'play' && G.b.t.every(t => !t.d.length),
   auto() {
     if (!G.run || G.phase !== 'play') return null;
-    return { wait: .16, go: () => { const b = G.b; for (const a of [...b.t.map(t => t.u), b.waste]) { const c = a[a.length - 1]; if (c != null && b.f[S(c)].length === R(c) - 1) { b.f[S(c)].push(a.pop()); return this.check(); } }
+    return { wait: .08, go: () => { const b = G.b; for (const a of [...b.t.map(t => t.u), b.waste]) { const c = a[a.length - 1]; if (c != null && b.f[S(c)].length === R(c) - 1) { b.f[S(c)].push(a.pop()); return this.check(); } }
       for (const a of [b.stock, b.waste]) for (const c of a) if (b.f[S(c)].length === R(c) - 1) { drop(a, c); b.f[S(c)].push(c); return this.check(); }
       G.run = false; } };
   },
@@ -754,16 +786,16 @@ function handHTML(h, g) {
   const mine = G.phase === 'play' && !G.turn && !G.done, L = mine ? g.legal(0) : null, pass = picking();
   return `<div class="hand" style="--n:${g.cols}">${h.map(c => { const off = L && !L.includes(c), up = G.sel === c || (pass && G.pass.includes(c)); return face(c, { a: 'card', off, cl: (off ? 'off ' : '') + (up ? 'up ' : '') + (mine && !off ? 'lit' : '') }); }).join('')}</div>`;
 }
-const seat = (g, p) => `<div class="seat ${G.turn === p && G.phase !== 'pass' ? 'on' : ''}"><b>${NAME[p]}</b><span>${g.tag(p)}</span></div>`;
+const seat = (g, p) => `<div class="seat ${G.turn === p && G.phase !== 'pass' ? 'on' : ''}"><b>${NAME[p]}</b>${p === 2 && g !== hearts ? '<small>(Your Partner)</small>' : ''}<span>${g.tag(p)}</span></div>`;
 function trickTable(g) {
-  const w = G.done ? best(G).p : -1, at = p => { const i = G.trick.findIndex(t => t.p === p), t = G.trick[i]; return `<div class="spot p${p}">${t ? face(t.c, { cl: (w === p ? 'won ' : '') + (i === G.trick.length - 1 && !G.done ? 'in' : '') }) : ''}</div>`; };
+  const w = G.done ? best(G).p : -1, at = p => { const i = G.trick.findIndex(t => t.p === p), t = G.trick[i]; return `<div class="spot p${p}">${t ? face(t.c, { cl: (w === p ? 'won ' : '') + (i === G.trick.length - 1 && !G.done ? 'in' : '') }) + (i === 0 ? '<em>Led</em>' : '') : ''}</div>`; };
   const sc = g.scores();
   const pn = g.panel();
   return `${sc ? `<div class="scores">${sc.map(s => `<div>${s[0]}<b>${s[1]}</b></div>`).join('')}</div>` : ''}<div class="info">${g.info()}</div>
   <div class="table"><div class="seats">${seat(g, 1)}${seat(g, 2)}${seat(g, 3)}</div>${pn && G.phase !== 'pass' ? '' : `<div class="trick">${[2, 1, 3, 0].map(at).join('')}</div>`}</div>${msgBar(g)}${pn}${handHTML(G.h[0], g)}`;
 }
 const human = g => g === klondike ? !G.run : (G.turn === 0 && !G.done) || G.phase === 'pass';
-function msgBar(g) { return `<div class="msg"><p>${note || g.msg()}</p>${human(g) && G.phase !== 'end' && G.phase !== 'over' ? btn('hint', '', 'Hint', 'light') : ''}</div>`; }
+function msgBar(g) { return `<div class="msg"><p>${note || g.msg()}</p>${human(g) && G.phase !== 'end' && G.phase !== 'over' ? btn('hint', '', 'Hint', 'light') : ''}${waiting() ? btn('next', '', 'Next', 'gold') : ''}</div>`; }
 function eightsTable(g) {
   const my = !G.turn && G.phase === 'play', none = my && !G.drew && !g.legal(0).length;
   return `<div class="info"><b>Suit to match: ${pip(G.suit)}${TR[G.suit]}</b></div><div class="table"><div class="seats">${[1, 2, 3].map(p => `<div class="seat ${G.turn === p ? 'on' : ''}"><b>${NAME[p]}</b><span>${G.h[p].length === 1 ? '1 card!' : G.h[p].length + ' cards'}</span></div>`).join('')}</div>
@@ -794,20 +826,22 @@ function endSheet(g) {
   ${over ? btn('new', '', 'Play again', 'gold wide') : btn('deal', '', 'Next hand', 'gold wide')}${btn('home', '', 'Back to all games', 'light wide')}`;
 }
 const pickRow = (k, label, opts) => `<fieldset><legend>${label}</legend>${opts.map(([v, t]) => `<button class="opt" data-a="set" data-v='${JSON.stringify([k, v])}' aria-pressed="${store.set[k] === v}">${t}</button>`).join('')}</fieldset>`;
+const chips = t => t.replace(/\[(\d+)\]/g, (_, c) => `<span class="chip s${S(+c)}" role="img" aria-label="the ${say(+c)}">${rk(+c)}${pip(S(+c))}</span>`).replace(/\{(\d)\}/g, (_, x) => `<span class="chip s${x}">${pip(+x)}</span>`);
 const sheets = {
-  settings: () => `<h2>Settings</h2>${pickRow('size', 'Text size', [['large', 'Large'], ['xl', 'Extra large']])}${pickRow('taps', 'To play a card', [[2, 'Tap twice'], [1, 'Tap once']])}${pickRow('speed', 'Other players', [['slow', 'Slow'], ['normal', 'Normal'], ['fast', 'Fast']])}
+  settings: () => `<h2>Settings</h2>${pickRow('size', 'Text size', [['large', 'Large'], ['xl', 'Extra large']])}${pickRow('taps', 'To play a card', [[2, 'Tap twice'], [1, 'Tap once']])}${pickRow('speed', 'Speed of the other players', [['slow', 'Slow'], ['normal', 'Normal'], ['fast', 'Fast']])}${pickRow('trick', 'After each trick', [['auto', 'Carry on by itself'], ['tap', 'Wait until I tap']])}
   <h3>Bid Euchre house rules</h3>${pickRow('cMin', 'Lowest bid', [1, 2, 3, 4].map(n => [n, n]))}${pickRow('cNT', 'No trump', [['same', 'Same lowest bid'], ['plus', 'One trick higher'], ['off', 'Not used']])}${pickRow('cCalls', 'Playing alone', [['all', 'Calls and moon'], ['moon', 'Moon only'], ['off', 'Not used']])}${pickRow('cStick', 'If everyone passes', [[false, 'Deal again'], [true, 'Dealer must bid']])}${pickRow('cEnd', 'Length of game', [['hands', '8 hands'], ['points', 'First to 52']])}
   <h3>Other games</h3>${pickRow('kDraw', 'Solitaire: turn over', [[1, 'One card'], [3, 'Three cards']])}${pickRow('hTo', 'Hearts: play to', [[50, 50], [100, 100]])}${pickRow('sTo', 'Spades: play to', [[150, 150], [250, 250], [500, 500]])}<p>Rule changes start with your next new game.</p>${btn('close', '', 'Done', 'gold wide')}`,
   menu: () => `<h2>${games[cur].title}</h2>${btn('sheet', 'rules', 'How to play', 'light wide')}${btn('ask', '', 'Start a new game', 'light wide')}${btn('sheet', 'settings', 'Settings', 'light wide')}${btn('home', '', 'Back to all games', 'light wide')}${btn('close', '', 'Keep playing', 'gold wide')}`,
   rules: () => `<h2>How to play ${games[cur].title}</h2>${games[cur].rules().filter(Boolean).map(t => `<p>${t}</p>`).join('')}${btn('close', '', 'Got it', 'gold wide')}`,
   ask: () => `<h2>Start a new game?</h2><p>The game you are playing now will be lost.</p>${btn('close', '', 'No, keep playing', 'gold wide')}${btn('new', '', 'Yes, start new', 'light wide')}`,
+  log: () => `<h2>What has happened</h2>${G.log?.length ? '<p>The newest is at the top.</p>' + [...G.log].reverse().filter(x => x[1].length).map(([t, l]) => `<div class="log"><h3>${t}</h3><ul>${l.map(x => `<li>${chips(x)}</li>`).join('')}</ul></div>`).join('') : '<p>Nothing yet.</p>'}${btn('close', '', 'Close log', 'gold wide stay')}`,
   suit: () => `<h2>Choose the suit</h2><div class="pad two">${[0, 1, 2, 3].map(s => btn('wild', s, pip(s) + TR[s], 'light')).join('')}</div>${btn('close', '', 'Go back', 'light wide')}`
 };
 function render() {
   const root = document.documentElement; root.classList.toggle('xl', store.set.size === 'xl');
   const app = $('#app'), old = $('.sheet')?.scrollTop || 0, was = app.dataset.sheet, ps = scrollY; let h;
   if (!cur) h = home();
-  else { const g = games[cur]; h = `<main class="play ${cur}"><header class="bar">${btn('home', '', '‹ Games', 'light')}<h1>${g.title}</h1>${btn('sheet', 'menu', 'Menu', 'light')}</header>${g === klondike ? klondikeTable(g) : g === gin ? ginTable(g) : g === eights ? eightsTable(g) : trickTable(g)}</main>`; }
+  else { const g = games[cur]; h = `<main class="play ${cur}"><header class="bar">${btn('home', '', '‹ Games', 'light')}<h1${g === klondike ? '' : ' class="side"'}>${g.title}</h1>${g === klondike ? '' : btn('sheet', 'log', 'Show Log', 'light')}${btn('sheet', 'menu', 'Menu', 'light')}</header>${g === klondike ? klondikeTable(g) : g === gin ? ginTable(g) : g === eights ? eightsTable(g) : trickTable(g)}</main>`; }
   const end = cur && !sheet && (G.phase === 'end' || G.phase === 'over'), name = sheet || (end ? 'end' : '');
   if (name) h += `<div class="shade"><section class="sheet" role="dialog" aria-modal="true">${end ? endSheet(games[cur]) : sheets[sheet]()}</section></div>`;
   app.innerHTML = h; app.dataset.sheet = name;
@@ -826,10 +860,12 @@ function fan() { // squeeze long columns so they always fit
 }
 
 /* ---------- turns and taps ---------- */
-const PACE = { slow: 1500, normal: 900, fast: 400 };
+const PACE = { slow: 2700, normal: 1800, fast: 900 };
+const waiting = () => !!G && G.done && G.phase === 'play' && store.set.trick === 'tap' && window.__pace == null;
 function loop() {
   clearTimeout(timer); if (cur) { store.games[cur] = G; }
   render(); save(); if (!cur || sheet) return;
+  if (waiting()) return;
   const n = games[cur].auto(); if (n) timer = setTimeout(() => { note = ''; n.go(); loop(); }, n.wait * (window.__pace ?? PACE[store.set.speed]));
 }
 function playMine(c) {
@@ -851,9 +887,9 @@ const A = {
   number(v) { G.pick = +v; }, unpick() { G.pick = null; }, bidin(v) { if (G.phase === 'bid' && !G.turn && G.pick) euchre.say(0, { n: G.pick, t: +v }); },
   call(v) { if (G.phase === 'bid' && !G.turn) euchre.say(0, v === '' ? null : { call: +v }); },
   trump(v) { if (G.phase === 'trump' && !G.turn) euchre.name(+v); },
-  swap() { if (cur === 'hearts') hearts.swap(); else if (G.pass.length === G.need) euchre[G.phase](0, [...G.pass]); }, card(v) { playMine(+v); }, hint() { note = games[cur].hint(); },
+  swap() { if (cur === 'hearts') hearts.swap(); else if (G.pass.length === G.need) euchre[G.phase](0, [...G.pass]); }, card(v) { playMine(+v); }, next() { if (waiting()) trickAuto(games[cur]).go(); }, hint() { note = games[cur].hint(); },
   take() { if (G.turn || G.phase !== 'play') return; if (G.drew) note = 'You already drew a card this turn.'; else if (eights.legal(0).length) note = 'You have a card that fits. The lit cards can be played.'; else eights.take(0); },
-  keep() { if (!G.turn && G.drew) { G.said = ''; G.drew = false; G.sel = null; G.idle = 0; G.turn = 1; } },
+  keep() { if (!G.turn && G.drew) { log('You kept it and ended your turn'); G.said = ''; G.drew = false; G.sel = null; G.idle = 0; G.turn = 1; } },
   wild(v) { sheet = null; eights.put(0, G.sel, +v); },
   gdraw() { if (!G.turn && G.phase === 'draw') gin.draw(0, false); }, gtake() { if (!G.turn && G.phase === 'draw') gin.draw(0, true); },
   toss() { gin.toss(0, G.sel); }, knock() { gin.toss(0, G.sel, true); },
