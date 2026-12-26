@@ -16,6 +16,7 @@
 .s3{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 .8 21 12l-9 11.200L3 12z'/%3E%3C/svg%3E")}
 
 :root{color-scheme:light;--cloth:#17406d;--deep:#0e2c4e;--ink:#101820;--gold:#ffd447;--red:#c4162a;--card:#fff;--pale:#e6f0fb;font-size:19px}
+:root{--vh:1vh}@supports(height:1dvh){:root{--vh:1dvh}}
 :root.xl{font-size:22px}
 @media(min-width:700px) and (min-height:600px){:root{font-size:24px}:root.xl{font-size:28px}}
 *{box-sizing:border-box;min-width:0}
@@ -46,7 +47,7 @@ h1,h2,h3,p{margin:0}
 .c.in{animation:in .45s ease-out}
 @keyframes in{from{transform:scale(1.25);opacity:.2}}
 /* home */
-.home{min-height:100dvh;padding-bottom:calc(1rem + env(safe-area-inset-bottom))}
+.home{min-height:calc(var(--vh)*100);padding-bottom:calc(1rem + env(safe-area-inset-bottom))}
 .home header{padding:calc(1rem + env(safe-area-inset-top)) 1rem 1rem;text-align:center;color:var(--ink);background:repeating-linear-gradient(0deg,#2f6fb055 0 22px,#0000 22px 44px),repeating-linear-gradient(90deg,#2f6fb055 0 22px,#0000 22px 44px),#fff;border-bottom:.35rem solid var(--red)}
 .home h1{display:inline-block;background:#fff;padding:.1em .45em .15em;border-radius:.25em;font-size:2.3rem;line-height:1.1;font-weight:800;margin-top:.5rem;position:relative;z-index:3}
 .fan{--w:min(21vw,5.4rem);display:flex;justify-content:center;padding-top:.6rem;height:calc(var(--w)*1.5)}
@@ -61,7 +62,7 @@ h1,h2,h3,p{margin:0}
 .duo{--w:2.6rem;display:flex;margin-bottom:.35rem}.duo .c:first-child{transform:rotate(-6deg)}.duo .c:last-child{transform:rotate(6deg)}
 .home footer{padding:0 .8rem;max-width:44rem;margin:auto}.wide{width:100%}
 /* play */
-.play{height:100dvh;min-height:30rem;display:flex;flex-direction:column;gap:.4rem;padding:calc(.4rem + env(safe-area-inset-top)) .5rem calc(.5rem + env(safe-area-inset-bottom));max-width:52rem;margin:auto}
+.play{height:calc(var(--vh)*100);min-height:30rem;display:flex;flex-direction:column;gap:.4rem;padding:calc(.4rem + env(safe-area-inset-top)) .5rem calc(.5rem + env(safe-area-inset-bottom));max-width:52rem;margin:auto}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:.4rem}
 .bar h1{font-size:1.15rem;font-weight:800;text-align:center;line-height:1.1}.bar .b{min-height:2.6rem;padding:.2rem .65rem;white-space:nowrap}
 .scores{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
@@ -72,9 +73,9 @@ h1,h2,h3,p{margin:0}
 .seats{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
 .seat{background:var(--deep);border-radius:.6rem;text-align:center;padding:.2rem;border:3px solid var(--deep);line-height:1.2}
 .seat b,.seat span{display:block}.seat b{font-weight:800}.seat span{font-size:.9rem}.seat.on{border-color:var(--gold)}
-.trick{--w:min(20vw,5.6rem,8.6dvh);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,calc(var(--w)*.75));justify-items:center;margin:auto 0;padding-top:.3rem}
+.trick{--w:min(20vw,5.6rem,calc(var(--vh)*8.6));display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,calc(var(--w)*.75));justify-items:center;margin:auto 0;padding-top:.3rem}
 .spot{width:var(--w);height:calc(var(--w)*1.42);border-radius:calc(var(--w)*.12);border:2px dashed #7fa9d4}
-.spot:has(.c){border:0}
+.spot.full{border:0}
 .p2{grid-area:1/2}.p1{grid-area:2/1}.p3{grid-area:2/3}.p0{grid-area:3/2}
 .msg{flex:none;background:#fff;color:var(--ink);border-radius:.7rem;padding:.4rem .5rem .4rem .8rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:3.5rem;font-weight:700;line-height:1.2}
 .msg .b{min-height:2.6rem;border-color:#5b88b8;flex:none}
@@ -85,19 +86,20 @@ h1,h2,h3,p{margin:0}
 .pad.seven{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
 .b.num{background:var(--gold);color:var(--ink);border-color:var(--gold);font-size:1.3rem;font-weight:800;min-width:2.6rem;padding:.2rem .3rem}
 .pad.seven .b{padding:0;min-width:0}
-.hand{--w:min(calc((min(100vw,52rem) - 1rem)/var(--n) - 6px),6rem,11dvh);display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:.5rem 0 .2rem;width:100%;max-width:calc(var(--n)*(var(--w) + 6px) + 2px);margin:0 auto}
+.hand{--w:min(calc((min(100vw,52rem) - 1rem)/var(--n) - 6px),6rem,calc(var(--vh)*11));display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:.5rem 0 .2rem;width:100%;max-width:calc(var(--n)*(var(--w) + 6px) + 2px);margin:0 auto}
 .hand .c.lit{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--gold)}.hand .c.up{box-shadow:0 0 0 5px var(--gold),0 8px 10px #0006}
-.hand.gin{max-width:calc(6.6*(var(--w) + 6px));--w:min(calc((min(100vw,52rem) - 1rem)/6.5 - 6px),6rem,10dvh)}
+.hand.gin{max-width:calc(6.6*(var(--w) + 6px));--w:min(calc((min(100vw,52rem) - 1rem)/6.5 - 6px),6rem,calc(var(--vh)*10))}
 .meld{display:flex;gap:4px;padding:5px;border-radius:.6rem;background:#8fd0ff}
 .mini{--w:min(10.5vw,3rem)}
-.piles{--w:min(24vw,7rem,13dvh);display:flex;justify-content:center;gap:2rem;margin:auto;text-align:center;font-weight:700}.piles span{display:block;margin-top:.45rem}
+.piles{--w:min(24vw,7rem,calc(var(--vh)*13));display:flex;justify-content:center;gap:2rem;margin:auto;text-align:center;font-weight:700}.piles span{display:block;margin-top:.45rem}
 .none{background:none;box-shadow:none;border:2px dashed #7fa9d4}
 @media(max-height:700px){.pad .b{min-height:2.5rem}.pad{gap:.35rem}}
-@media(max-width:699px){.euchre .hand{--n:4!important;--w:min(calc((100vw - 1rem)/4 - 6px),5rem,7.8dvh)}}
-@media(max-width:699px) and (max-height:760px){.euchre .hand{--n:8!important;--w:calc((100vw - 1rem)/8 - 6px)}.euchre:has(.pad) .scores{display:none}.euchre .seat span{white-space:nowrap;font-size:.8rem}}
-.spot{position:relative}.spot em{position:absolute;z-index:3;left:50%;bottom:-1rem;transform:translateX(-50%);background:var(--gold);color:var(--ink);font:800 .85rem/1.2 inherit;font-family:inherit;font-style:normal;border-radius:.4rem;padding:.05rem .5rem;box-shadow:0 0 0 2px #0b2340}
-.spot.p2 em{bottom:auto;top:-1.15rem}.trick{padding-block:1.2rem .9rem!important}@media(max-height:900px) and (min-width:700px),(max-height:760px){.trick{--w:min(20vw,5.6rem,7.2dvh)}}
-@media(min-width:700px) and (max-height:900px){.play:has(.pad) .hand{--w:min(calc((min(100vw,52rem) - 1rem)/var(--n) - 6px),7.6dvh)}.play:has(.pad) .scores{display:none}}
+@media(max-width:699px){.euchre .hand{--n:4!important;--w:min(calc((100vw - 1rem)/4 - 6px),5rem,calc(var(--vh)*7.8))}}
+@media(max-width:699px) and (max-height:760px){.euchre .hand{--n:8!important;--w:calc((100vw - 1rem)/8 - 6px)}.euchre.haspad .scores{display:none}.euchre .seat span{white-space:nowrap;font-size:.8rem}}
+.spot{position:relative}.spot em{position:absolute;z-index:3;left:50%;bottom:-1rem;transform:translateX(-50%);background:var(--gold);color:var(--ink);font-weight:800;font-size:.85rem;line-height:1.2;font-style:normal;border-radius:.4rem;padding:.05rem .5rem;box-shadow:0 0 0 2px #0b2340}
+.spot.p2 em{bottom:auto;top:-1.15rem}.trick{padding-top:1.2rem!important;padding-bottom:.9rem!important}@media(max-height:900px) and (min-width:700px),(max-height:760px){.trick{--w:min(20vw,5.6rem,calc(var(--vh)*7.2))}}
+@media(min-width:700px) and (max-height:800px){.hand{--w:min(calc((min(100vw,52rem) - 1rem)/var(--n) - 6px),calc(var(--vh)*9))}}
+@media(min-width:700px) and (max-height:900px){.play.haspad .hand{--w:min(calc((min(100vw,52rem) - 1rem)/var(--n) - 6px),calc(var(--vh)*7.6))}.play.haspad .scores{display:none}}
 .seat small{display:block;font-size:min(.82rem,3.7vw);white-space:nowrap}
 .bar .side{display:none}@media(min-width:600px){.bar .side{display:block;flex:1}}
 @media(max-width:400px){.xl .bar .b{padding:.2rem .4rem}}
@@ -106,7 +108,7 @@ h1,h2,h3,p{margin:0}
 .chip{display:inline-flex;align-items:center;gap:.1em;border:2px solid #5b88b8;border-radius:.3em;padding:0 .25em;font-weight:800;color:#101820;vertical-align:middle;line-height:1.25}.chip .pip{width:.9em;height:.9em}.chip.s1,.chip.s3{color:var(--red)}
 .stay{position:sticky;bottom:0;box-shadow:0 0 0 .6rem #fff,0 3rem 0 .6rem #fff}
 /* solitaire */
-.kl{--w:min(calc((min(100vw,52rem) - 1rem - 24px)/7),13dvh);flex:1;display:flex;flex-direction:column;gap:.7rem;min-height:15rem;align-items:center}
+.kl{--w:min(calc((min(100vw,52rem) - 1rem - 24px)/7),calc(var(--vh)*13));flex:1;display:flex;flex-direction:column;gap:.7rem;min-height:15rem;align-items:center}
 .kt,.kb{display:grid;grid-template-columns:repeat(7,var(--w));gap:4px}
 .kb{flex:1;position:relative;width:max-content}
 .kl .c{touch-action:none}
@@ -117,11 +119,11 @@ h1,h2,h3,p{margin:0}
 .kb .c:not(.back){display:grid;grid-template-columns:auto auto;justify-content:space-evenly;align-content:start;align-items:center;gap:0;padding:calc(var(--w)*.04) 0}
 .kb .c i{font-size:calc(var(--w)*.54);line-height:1}.kb .c .pip{width:calc(var(--w)*.36);height:calc(var(--w)*.36)}
 .kb .c:not(.back)::after{content:"";grid-column:1/-1;justify-self:center;width:calc(var(--w)*.62);height:calc(var(--w)*.62);background:currentColor;margin-top:calc(var(--w)*.08);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
-.kb .c.up{transform:none}.c.drag{z-index:50;transition:none}.kl:has(.drag) .col:has(.drag),.waste:has(.drag),.slot:has(.drag){z-index:50}
+.kb .c.up{transform:none}.c.drag{z-index:50;transition:none}.lift{z-index:50}
 /* sheets */
-.shade{position:fixed;inset:0;background:#06182bcc;display:grid;place-items:end center;z-index:90}
+.shade{position:fixed;top:0;right:0;bottom:0;left:0;background:#06182bcc;display:grid;place-items:end center;z-index:90}
 @media(min-width:700px){.shade{place-items:center}}
-.sheet{background:#fff;color:var(--ink);width:min(100%,34rem);max-height:calc(94dvh - env(safe-area-inset-top));overflow-y:auto;border-radius:1.2rem 1.2rem 0 0;padding:1.1rem 1rem calc(1rem + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:.7rem}
+.sheet{background:#fff;color:var(--ink);width:min(100%,34rem);max-height:calc(calc(var(--vh)*94) - env(safe-area-inset-top));overflow-y:auto;border-radius:1.2rem 1.2rem 0 0;padding:1.1rem 1rem calc(1rem + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:.7rem}
 @media(min-width:700px){.sheet{border-radius:1.2rem}}
 .sheet>*{flex:none}.sheet h2{font-size:1.6rem;line-height:1.1;font-weight:800}.sheet h3{font-size:1.25rem;border-top:3px solid var(--red);padding-top:.7rem;margin-top:.4rem}
 .sheet table{border-collapse:collapse;width:100%}.sheet td{padding:.4rem .2rem;border-bottom:2px solid #c9d8e8}.sheet td+td{text-align:right}.sheet td b{font-size:1.4rem}
@@ -129,6 +131,11 @@ h1,h2,h3,p{margin:0}
 fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}legend{font-weight:700;padding:0 0 .3rem}
 .opt{flex:1 1 auto;min-height:2.9rem;min-width:2.7rem;padding:.3rem .6rem;border-radius:.6rem;background:#fff;border:2px solid #5b88b8;font-weight:700}
 .opt[aria-pressed=true]{background:var(--cloth);color:#fff;border-color:var(--cloth)}
+/* older iPads ignore gap in flex rows, so use margins there */
+.nogap .play>*+*{margin-top:.4rem}.nogap .play>.hand{margin:.2rem auto 0}.nogap .kl>*+*{margin-top:.7rem}.nogap .table>*+*{margin-top:.3rem}
+.nogap .b .pip{margin-right:.35rem}.nogap .c .pip{margin-top:calc(var(--w)*.05)}.nogap .msg .b{margin-left:.5rem}.nogap .bar>*+*{margin-left:.4rem}
+.nogap .pad:not(.two):not(.seven):not(.calls)>*{margin:.2rem}.nogap .hand>*{margin:3px}.nogap .meld>*+*{margin-left:4px}.nogap .piles>*+*{margin-left:2rem}
+.nogap .tile>*+*{margin-top:.25rem}.nogap .sheet>*+*{margin-top:.7rem}.nogap .opt{margin:.2rem}.nogap .chip .pip{margin-left:.1em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -139,789 +146,1531 @@ fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}lege
 <symbol id="s2" viewBox="0 0 24 24"><path d="M12 1a5 5 0 0 0-4.300 7.600A5 5 0 1 0 10.700 17C10.500 19.500 9.500 21.500 8 23h8c-1.500-1.500-2.500-3.500-2.700-6a5 5 0 1 0 3-8.400A5 5 0 0 0 12 1z"/></symbol>
 <symbol id="s3" viewBox="0 0 24 24"><path d="M12 .8 21 12l-9 11.200L3 12z"/></symbol>
 </defs></svg>
-<div id="app"></div><div id="live" aria-live="polite"></div>
+<div id="app"><p style="padding:3rem 1.5rem;text-align:center">Opening Card Table…</p></div><div id="live" aria-live="polite"></div>
 <script>
+// If anything stops the app from starting, say so on the screen instead of leaving it blank.
+window.onerror = function (msg, src, line) {
+  if (window.cardTable) return;
+  var v = /OS (\d+)[_.](\d+)/.exec(navigator.userAgent), m = /Version\/([\d.]+)/.exec(navigator.userAgent);
+  document.getElementById('app').innerHTML = '<div style="padding:3rem 1.5rem;font-size:22px"><h1>Card Table could not start</h1><p style="margin-top:1rem">Please take a picture of this screen and send it to whoever set this up.</p><p id="why" style="margin-top:1rem"></p></div>';
+  document.getElementById('why').textContent = msg + ' (line ' + line + '). Safari ' + (m ? m[1] : '?') + ', system ' + (v ? v[1] + '.' + v[2] : '?');
+};
+(function () {
+  var d = document.documentElement, t = document.createElement('div');
+  t.style.cssText = 'display:flex;flex-direction:column;row-gap:1px;position:absolute'; t.innerHTML = '<i style="display:block"></i><i style="display:block"></i>';
+  document.body.appendChild(t); if (t.scrollHeight !== 1) d.className += ' nogap'; document.body.removeChild(t);
+  if (!(window.CSS && CSS.supports && CSS.supports('height', '1dvh'))) {
+    var fit = function () { d.style.setProperty('--vh', window.innerHeight / 100 + 'px'); }; fit(); window.addEventListener('resize', fit);
+  }
+})();
+</script>
+<script>
+var __defProp = Object.defineProperty;
+var __getOwnPropSymbols = Object.getOwnPropertySymbols;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __propIsEnum = Object.prototype.propertyIsEnumerable;
+var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __spreadValues = (a, b) => {
+  for (var prop in b || (b = {}))
+    if (__hasOwnProp.call(b, prop))
+      __defNormalProp(a, prop, b[prop]);
+  if (__getOwnPropSymbols)
+    for (var prop of __getOwnPropSymbols(b)) {
+      if (__propIsEnum.call(b, prop))
+        __defNormalProp(a, prop, b[prop]);
+    }
+  return a;
+};
+var _a;
 {
-/* ---------- cards ---------- */
-// A card is one number: copy*64 + suit*16 + rank. Suits: 0 spades, 1 hearts, 2 clubs, 3 diamonds.
-const SUIT = ['spades', 'hearts', 'clubs', 'diamonds'];
-const RANK = { 1: 'A', 11: 'J', 12: 'Q', 13: 'K', 14: 'A' };
-const LONG = { 1: 'ace', 11: 'jack', 12: 'queen', 13: 'king', 14: 'ace' };
-const S = c => (c >> 4) & 3, R = c => c & 15, mk = (s, r, k = 0) => k * 64 + s * 16 + r;
-const rk = c => RANK[R(c)] || R(c);
-const say = c => (LONG[R(c)] || R(c)) + ' of ' + SUIT[S(c)];
-const pip = s => `<svg class="pip s${s}" viewBox="0 0 24 24" aria-hidden="true"><use href="#s${s}"/></svg>`;
-const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const deck = (lo, hi, copies = 1) => { const d = []; for (let k = 0; k < copies; k++) for (let s = 0; s < 4; s++) for (let r = lo; r <= hi; r++) d.push(mk(s, r, k)); return d; };
-const drop = (a, c) => { a.splice(a.indexOf(c), 1); return c; };
-const sum = a => a.reduce((x, y) => x + y, 0);
-const NAME = ['You', 'Walter', 'Rose', 'June'];
-const NUM = n => ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] || n;
-
-/* ---------- saved things ---------- */
-const KEY = 'card-table-1';
-const DEF = {
-  size: 'large', taps: 2, speed: 'normal', trick: 'auto',
-  cMin: 2, cNT: 'same', cCalls: 'all', cStick: false, cEnd: 'hands',
-  kDraw: 1, hTo: 100, sTo: 250
-};
-let store = { set: { ...DEF }, games: {}, stats: {} };
-try {
-  const raw = window.__saved || localStorage.getItem(KEY);
-  if (raw) { const o = JSON.parse(raw); store = { set: { ...DEF, ...o.set }, games: o.games || {}, stats: o.stats || {} }; if (store.games.euchre?.v !== 2) delete store.games.euchre; }
-} catch (e) { /* start fresh */ }
-function save() {
-  const s = JSON.stringify(store);
-  try { localStorage.setItem(KEY, s); } catch (e) { /* no storage here */ }
-  try { window.webkit.messageHandlers.save.postMessage(s); } catch (e) { /* not in the iPhone app */ }
-}
-const stat = (g, won) => { const t = store.stats[g] ||= { w: 0, n: 0 }; t.n++; if (won) t.w++; };
-const wonLine = g => { const t = store.stats[g]; return t ? `Games won: ${t.w} of ${t.n}` : ''; };
-
-let cur = null, G = null, sheet = null, note = '', timer = 0;
-
-/* ---------- the log ---------- */
-// G.log is a list of [heading, lines]. In a line, [29] stands for card 29 and {1} for the hearts symbol.
-const group = t => { (G.log ||= []).push([t, []]); if (G.log.length > 150) G.log.shift(); };
-const log = t => { if (!G.log?.length) group('This hand'); G.log[G.log.length - 1][1].push(t); };
-const lc = cs => cs.map(c => `[${c}]`).join(' and ');
-const signed = n => (n > 0 ? '+' : '') + n;
-const logSum = () => { log(`${G.sum.head}.`.replace(/([!?.])\.$/, '$1')); for (const x of G.sum.rows) log(x[1] === null ? `${x[0]}: ${x[2]} won` : `${x[0]}: ${signed(x[1])}, now ${x[2]}`); };
-
-/* ---------- trick games: shared rules ---------- */
-const suit = (c, G) => G.bow && G.trump < 4 && R(c) === 11 && S(c) === (G.trump + 2) % 4 ? G.trump : S(c);
-function pow(c, led, G) {
-  const s = suit(c, G);
-  if (s === G.trump) return 100 + (G.bow && R(c) === 11 ? (S(c) === G.trump ? 40 : 39) : R(c));
-  return s === led ? (G.low ? 30 - R(c) : R(c)) : 0;
-}
-const val = (c, G) => pow(c, suit(c, G), G);
-const best = G => { const led = suit(G.trick[0].c, G); let w = G.trick[0]; for (const t of G.trick) if (pow(t.c, led, G) > pow(w.c, led, G)) w = t; return w; };
-const nextP = (p, G) => { do p = (p + 1) % 4; while (p === G.out); return p; };
-const size = G => G.out == null ? 4 : 3;
-function follow(h, G) {
-  if (!G.trick.length) return h;
-  const led = suit(G.trick[0].c, G), f = h.filter(c => suit(c, G) === led);
-  return f.length ? f : h;
-}
-const order = (h, G) => h.sort((a, b) => {
-  const g = c => { const s = suit(c, G); return s === G.trump ? -1 : s; };
-  return g(a) - g(b) || val(b, G) - val(a, G) || a - b;
-});
-function lay(p, c) {
-  if (!G.trick.length) group(`Hand ${G.hand || G.round || 1}, trick ${sum(G.tricks) + 1}`);
-  log(`${NAME[p]} ${G.trick.length ? 'played' : 'led'} [${c}]`);
-  drop(G.h[p], c); G.trick.push({ p, c }); G.played.push(c); G.sel = null;
-  if (G.trick.length === size(G)) G.done = true; else G.turn = nextP(p, G);
-}
-function isBoss(c, G, h) {
-  const v = val(c, G), s = suit(c, G), seen = new Set([...G.played, ...h]);
-  return !G.all.some(x => !seen.has(x) && suit(x, G) === s && val(x, G) > v);
-}
-function partnerBot(p, G, L) {
-  const h = G.h[p], T = G.trump, v = c => val(c, G), asc = [...L].sort((a, b) => v(a) - v(b));
-  const boss = c => isBoss(c, G, h), plain = asc.filter(c => suit(c, G) !== T), trash = plain[0] ?? asc[0];
-  const nil = q => G.bids && G.bids[q] === 0;
-  if (nil(p)) { // try to lose
-    if (!G.trick.length) return asc[0];
-    const led = suit(G.trick[0].c, G), b = pow(best(G).c, led, G), under = asc.filter(c => pow(c, led, G) < b);
-    return under.length ? under[under.length - 1] : asc[0];
-  }
-  if (!G.trick.length) {
-    const tr = asc.filter(c => suit(c, G) === T), seen = new Set([...G.played, ...h]);
-    const out = G.all.some(c => !seen.has(c) && suit(c, G) === T);
-    if (G.bow && T < 4 && out && tr.length && G.bid.p % 2 === p % 2) {
-      const top = tr[tr.length - 1];
-      if (boss(top) || (G.bid.p === p && tr.length >= 3)) return top;
+  let save2 = function() {
+    const s = JSON.stringify(store);
+    try {
+      localStorage.setItem(KEY, s);
+    } catch (e) {
     }
-    const b = plain.filter(boss);
-    if (b.length) return b.sort((a, c) => h.filter(x => S(x) === S(a)).length - h.filter(x => S(x) === S(c)).length)[0];
-    return trash;
-  }
-  const led = suit(G.trick[0].c, G), w = best(G), top = pow(w.c, led, G), last = G.trick.length === size(G) - 1;
-  const wins = asc.filter(c => pow(c, led, G) > top), mate = (w.p + 2) % 4 === p;
-  if (mate && !nil(w.p) && (last || boss(w.c))) return trash;
-  if (!wins.length) return trash;
-  if (last) return wins[0];
-  const sure = wins.filter(boss);
-  if (sure.length) return sure[0];
-  if (suit(wins[0], G) === T && led !== T) return mate && top > 11 ? trash : wins[0];
-  return !mate && G.trick.length === 2 ? wins[wins.length - 1] : trash;
-}
-const trickAuto = g => {
-  if (G.phase !== 'play') return null;
-  if (G.done) return { wait: 1.9, go() {
-    const w = best(G); G.tricks[w.p]++; log(`<b>${NAME[w.p]} took the trick</b>`); if (g.took) g.took(w.p, G.trick.map(t => t.c));
-    G.turn = w.p; G.trick = []; G.done = false;
-    if (!G.h[w.p].length) { g.score(); group(`Hand ${G.hand || G.round || 1}, result`); logSum(); }
-  } };
-  if (G.turn) return { wait: 1, go() { lay(G.turn, g.bot(G.turn)); } };
-  return null;
-};
-const deal = (d, n) => [0, 1, 2, 3].map(i => d.slice(i * n, i * n + n));
-const ONE = ['a spade', 'a heart', 'a club', 'a diamond'];
-const playMsg = g => {
-  if (G.done) { const w = best(G).p, more = G.h[w].length; return w ? `${NAME[w]} takes the trick${more ? ' and leads next' : ''}.` : `You take the trick!${more ? ' You lead next.' : ''}`; }
-  const led = G.trick.length ? suit(G.trick[0].c, G) : null, who = led === null ? '' : `${NAME[G.trick[0].p]} led ${SUIT[led]}. `;
-  if (G.turn) return led === null ? `${NAME[G.turn]} leads this trick…` : `${who}${NAME[G.turn]} is playing…`;
-  if (G.sel != null) return `Tap the ${say(G.sel)} again to play it.`;
-  if (led === null) return 'You lead this trick. Play any lit card.';
-  return who + (suit(g.legal(0)[0], G) === led ? `Play ${ONE[led]}.` : 'You have none, so play any lit card.');
-};
-
-/* ---------- Bid Euchre, Ontario style: two decks of jack to ace, 8 cards each ---------- */
-const TR = ['Spades', 'Hearts', 'Clubs', 'Diamonds', 'No trump'];
-const CALL = [['Call for 2', 2, 12], ['Call for 1', 1, 18], ['Moon', 0, 24]]; // name, cards from partner, points
-const level = b => !b ? 0 : b.call != null ? 9 + b.call : b.n;
-const bidName = b => b.call != null ? CALL[b.call][0].toLowerCase() : `${b.n} ${TR[b.t].toLowerCase()}`;
-const did = b => `${b.p ? NAME[b.p] : 'You'} ${b.call == null ? 'bid ' + bidName(b) : b.call === 2 ? 'bid a moon' : 'called for ' + CALL[b.call][1]}`;
-const euchre = {
-  title: 'Bid Euchre', cols: 8,
-  start() {
-    const s = store.set, o = { min: s.cMin, nt: s.cNT, calls: s.cCalls, stick: s.cStick, end: s.cEnd };
-    G = { v: 2, o, score: [0, 0], hand: 0, dealer: Math.floor(Math.random() * 4) }; this.deal();
-  },
-  deal() {
-    const all = deck(11, 14, 2);
-    Object.assign(G, { all, h: deal(shuffle([...all]), 8), trick: [], played: [], tricks: [0, 0, 0, 0], trump: 9, bow: true, out: null, done: false,
-      bid: null, calls: ['', '', '', ''], asked: 0, phase: 'bid', sel: null, pick: null, pass: [], need: 0, gift: [], shout: false });
-    G.dealer = (G.dealer + 1) % 4; G.turn = (G.dealer + 1) % 4; G.hand++; order(G.h[0], G);
-    group(`Hand ${G.hand}, bidding`); log(`${NAME[G.dealer]} dealt`);
-  },
-  worth(h, t) { // rough number of tricks this hand takes by itself with t as trump
-    const g = { bow: true, trump: t }, n = r => h.filter(c => R(c) === r).length;
-    if (t === 4) return n(14) * .95 + n(13) * .3;
-    const tr = h.filter(c => suit(c, g) === t); let e = Math.max(0, tr.length - 3) * .45;
-    for (const c of tr) e += R(c) === 11 ? (S(c) === t ? 1 : .8) : { 14: .55, 13: .35, 12: .25 }[R(c)];
-    for (const c of h) if (suit(c, g) !== t) e += R(c) === 14 ? .5 : R(c) === 13 ? .1 : 0;
-    return e;
-  },
-  suits: () => G.o.nt === 'off' ? [0, 1, 2, 3] : [0, 1, 2, 3, 4],
-  best(p) { return this.suits().map(t => [this.worth(G.h[p], t) - (t === 4 ? .4 : 0), t]).sort((a, b) => b[0] - a[0])[0]; },
-  low: t => Math.max(level(G.bid) + 1, t === 4 && G.o.nt === 'plus' ? G.o.min + 1 : G.o.min), // lowest number allowed in suit t
-  allowed(p) { // which calls can be made now; the dealer may match another call
-    const list = G.o.calls === 'off' ? [] : G.o.calls === 'moon' ? [2] : [0, 1, 2], now = level(G.bid);
-    return list.filter(i => 9 + i > now || (p === G.dealer && 9 + i === now));
-  },
-  must: p => G.o.stick && p === G.dealer && !G.bid,
-  botBid(p) {
-    const [e, t] = this.best(p), mate = G.bid && G.bid.p === (p + 2) % 4, C = this.allowed(p);
-    if (!(mate && G.bid.call != null)) for (const [i, need] of [[2, 7.1], [1, 6.5], [0, 5.9]]) if (e >= need && C.includes(i)) return { call: i };
-    const n = Math.min(8, Math.floor(e + 1.9)), lo = this.low(t);
-    if (lo <= 8 && n >= lo + (mate ? 1 : 0)) return { n: mate ? lo : Math.min(n, lo + 1), t };
-    return this.must(p) ? { n: lo, t } : null;
-  },
-  say(p, b) {
-    G.asked++; G.pick = null; G.calls[p] = b ? (b.call != null ? CALL[b.call][0] : b.n + ' ' + (b.t < 4 ? pip(b.t) : 'no trump')) : 'Pass';
-    if (b) G.bid = { p, ...b };
-    log(!b ? `${NAME[p]} passed` : b.call != null ? did(G.bid) : `${NAME[p]} bid ${b.n} ${b.t < 4 ? `{${b.t}} ${SUIT[b.t]}` : 'no trump'}`);
-    G.turn = (p + 1) % 4; if (G.asked < 4) return;
-    if (!G.bid) { G.phase = 'redeal'; log('Everyone passed, so the cards were dealt again'); return; }
-    log(`<b>${NAME[G.bid.p]} won the bid</b>`);
-    G.turn = G.bid.p; if (G.bid.call != null) G.phase = 'trump'; else this.name(G.bid.t);
-  },
-  name(t) {
-    G.trump = t < 4 ? t : 9; G.kind = t; G.bid.t = t; order(G.h[0], G); G.pass = [];
-    if (G.bid.call == null) return this.go();
-    log(`${NAME[G.bid.p]} chose ${t < 4 ? `{${t}} ${SUIT[t]}` : 'no trump'}`);
-    G.out = (G.bid.p + 2) % 4; G.need = CALL[G.bid.call][1];
-    if (G.need) G.phase = 'toss'; else this.go();
-  },
-  go() { G.phase = 'play'; G.turn = G.bid.p; G.shout = true; G.need = 0; G.pass = []; },
-  low2(p) { return [...G.h[p]].sort((a, b) => val(a, G) - val(b, G)).slice(0, G.need); },
-  high2(p) { return [...G.h[p]].sort((a, b) => val(b, G) - val(a, G)).slice(0, G.need); },
-  toss(p, cs) { log(p ? `${NAME[p]} discarded ${tc(cs.length)}` : `You discarded ${lc(cs)}`); cs.forEach(c => drop(G.h[p], c)); G.pass = []; G.phase = 'give'; G.turn = G.out; },
-  give(p, cs) { const b = G.bid.p; log(b && p ? `${NAME[p]} gave ${NAME[b]} ${tc(cs.length)}` : `${NAME[p]} gave ${b ? NAME[b] : 'you'} ${lc(cs)}`); cs.forEach(c => { drop(G.h[p], c); G.h[b].push(c); }); G.gift = b ? [] : [...cs]; order(G.h[0], G); this.go(); },
-  legal: p => follow(G.h[p], G),
-  bot(p) {
-    const L = this.legal(p);
-    if (G.out != null && p === G.bid.p && !G.trick.length) { // alone: draw trump first
-      const tr = L.filter(c => suit(c, G) === G.trump).sort((a, b) => val(b, G) - val(a, G)), seen = new Set([...G.played, ...G.h[p]]);
-      if (tr.length && G.all.some(c => !seen.has(c) && suit(c, G) === G.trump)) return tr[0];
-      return [...L].sort((a, b) => isBoss(b, G, G.h[p]) - isBoss(a, G, G.h[p]) || val(b, G) - val(a, G))[0];
+    try {
+      window.webkit.messageHandlers.save.postMessage(s);
+    } catch (e) {
     }
-    return partnerBot(p, G, L);
-  },
-  auto() {
-    const p = G.turn;
-    if (G.phase === 'redeal') return { wait: 1.8, go: () => { G.hand--; this.deal(); } };
-    if (G.phase === 'bid' && p) return { wait: 1.2, go: () => this.say(p, this.botBid(p)) };
-    if (G.phase === 'trump' && p) return { wait: 1.4, go: () => this.name(this.best(p)[1]) };
-    if (G.phase === 'toss' && p) return { wait: 1.4, go: () => this.toss(p, this.low2(p)) };
-    if (G.phase === 'give' && p) return { wait: 1.4, go: () => this.give(p, this.high2(p)) };
-    if (G.shout && p) return { wait: 2, go: () => { G.shout = false; } };
-    return trickAuto(this);
-  },
-  score() {
-    const t = [G.tricks[0] + G.tricks[2], G.tricks[1] + G.tricks[3]], b = G.bid, side = b.p % 2, call = b.call != null, goal = call ? 8 : b.n, made = t[side] >= goal;
-    const d = [...t]; if (call) d[side] = made ? CALL[b.call][2] : -CALL[b.call][2]; else if (!made) d[side] = -b.n;
-    G.score = [G.score[0] + d[0], G.score[1] + d[1]];
-    G.sum = { head: side === 0 ? (made ? 'You made your bid!' : 'Your bid fell short') : (made ? 'They made their bid' : 'You stopped their bid!'),
-      line: `${did(b)}${call ? ' in ' + TR[b.t].toLowerCase() : ''}. ${side ? 'They' : 'Your side'} took ${t[side]} of 8 tricks.`,
-      rows: [['You and Rose', d[0], G.score[0]], ['Walter and June', d[1], G.score[1]]] };
-    G.phase = 'end';
-    const [x, y] = G.score, over = G.o.end === 'hands' ? G.hand >= 8 : Math.max(x, y) >= 52;
-    if (over) {
-      G.win = G.o.end === 'hands' ? (x === y ? 2 : x > y ? 0 : 1) : G.score[side] >= 52 ? side : 1 - side;
-      G.phase = 'over'; stat('euchre', G.win === 0); G.sum.head = ['You and Rose win the game!', 'Walter and June win the game', 'The game is a tie!'][G.win];
+  }, pow2 = function(c, led, G2) {
+    const s = suit(c, G2);
+    if (s === G2.trump) return 100 + (G2.bow && R(c) === 11 ? S(c) === G2.trump ? 40 : 39 : R(c));
+    return s === led ? G2.low ? 30 - R(c) : R(c) : 0;
+  }, follow2 = function(h, G2) {
+    if (!G2.trick.length) return h;
+    const led = suit(G2.trick[0].c, G2), f = h.filter((c) => suit(c, G2) === led);
+    return f.length ? f : h;
+  }, lay2 = function(p, c) {
+    if (!G.trick.length) group(`Hand ${G.hand || G.round || 1}, trick ${sum(G.tricks) + 1}`);
+    log(`${NAME[p]} ${G.trick.length ? "played" : "led"} [${c}]`);
+    drop(G.h[p], c);
+    G.trick.push({ p, c });
+    G.played.push(c);
+    G.sel = null;
+    if (G.trick.length === size(G)) G.done = true;
+    else G.turn = nextP(p, G);
+  }, isBoss2 = function(c, G2, h) {
+    const v = val(c, G2), s = suit(c, G2), seen = /* @__PURE__ */ new Set([...G2.played, ...h]);
+    return !G2.all.some((x) => !seen.has(x) && suit(x, G2) === s && val(x, G2) > v);
+  }, partnerBot2 = function(p, G2, L) {
+    var _a2;
+    const h = G2.h[p], T = G2.trump, v = (c) => val(c, G2), asc = [...L].sort((a, b) => v(a) - v(b));
+    const boss = (c) => isBoss2(c, G2, h), plain = asc.filter((c) => suit(c, G2) !== T), trash = (_a2 = plain[0]) != null ? _a2 : asc[0];
+    const nil = (q) => G2.bids && G2.bids[q] === 0;
+    if (nil(p)) {
+      if (!G2.trick.length) return asc[0];
+      const led2 = suit(G2.trick[0].c, G2), b = pow2(best(G2).c, led2, G2), under = asc.filter((c) => pow2(c, led2, G2) < b);
+      return under.length ? under[under.length - 1] : asc[0];
     }
-  },
-  info() {
-    const right = G.o.end === 'hands' ? `Hand ${G.hand} of 8` : 'First to 52';
-    if (G.kind != null && !['bid', 'trump', 'redeal'].includes(G.phase)) return `<b>Trump: ${G.kind < 4 ? pip(G.kind) + TR[G.kind] : 'none'}</b><span>${G.bid.call != null ? did(G.bid) : NAME[G.bid.p] + ' bid ' + G.bid.n}</span>`;
-    return `<b>${G.bid ? `High bid: ${bidName(G.bid)}` : 'No bids yet'}</b><span>${right}</span>`;
-  },
-  tag: p => ['bid', 'trump', 'redeal'].includes(G.phase) ? G.calls[p] || (p === G.dealer ? 'Dealer' : '…') : p === G.out && G.phase === 'play' ? 'Sitting out' : tk(G.tricks[p]),
-  scores: () => [['You and Rose', G.score[0]], ['Walter and June', G.score[1]]],
-  msg() {
-    const p = G.turn, who = NAME[p], n = G.need - G.pass.length, cards = `${NUM(n)} ${G.pass.length ? 'more ' : ''}card${n > 1 ? 's' : ''}`;
-    if (G.phase === 'redeal') return 'Everyone passed. Dealing again…';
-    if (G.phase === 'bid') {
-      if (p) return `${who} is thinking…`; if (G.pick) return `Bid ${G.pick} in which suit?`;
-      if (this.must(0)) return 'Everyone passed. As dealer, you must bid.';
-      if (level(G.bid) >= 8 && !this.allowed(0).length) return `${did(G.bid)}. You can’t go higher.`;
-      return level(G.bid) > 8 && G.dealer === 0 ? 'You are the dealer, so you may match that call.' : 'How many tricks will your side take?';
+    if (!G2.trick.length) {
+      const tr = asc.filter((c) => suit(c, G2) === T), seen = /* @__PURE__ */ new Set([...G2.played, ...h]);
+      const out = G2.all.some((c) => !seen.has(c) && suit(c, G2) === T);
+      if (G2.bow && T < 4 && out && tr.length && G2.bid.p % 2 === p % 2) {
+        const top2 = tr[tr.length - 1];
+        if (boss(top2) || G2.bid.p === p && tr.length >= 3) return top2;
+      }
+      const b = plain.filter(boss);
+      if (b.length) return b.sort((a, c) => h.filter((x) => S(x) === S(a)).length - h.filter((x) => S(x) === S(c)).length)[0];
+      return trash;
     }
-    if (G.phase === 'trump') return p ? `${did(G.bid)} and is choosing trump…` : 'You won the bid! Choose trump.';
-    if (G.phase === 'toss') return p ? `${who} chose ${TR[G.kind].toLowerCase()} and is discarding…` : n ? `Discard ${cards}.` : 'Ready to discard.';
-    if (G.phase === 'give') return p ? `${who} is choosing ${G.need > 1 ? 'cards' : 'a card'} to give…` : n ? `Rose chose ${TR[G.kind].toLowerCase()}. Give her your best ${cards}.` : 'Ready to give these to Rose.';
-    if (G.shout && p) return `${did(G.bid)}${G.bid.call != null ? ' in ' + TR[G.kind].toLowerCase() : ''}. ${who} leads.`;
-    if (G.out === 0 && G.phase === 'play' && !G.done) return 'Rose is playing alone. Sit back and watch.';
-    if (!p && !G.played.length && G.gift.length && G.sel == null) return chips(`Rose gave you ${lc(G.gift)}. You lead.`);
-    return playMsg(this);
-  },
-  panel() {
-    if (G.turn) return '';
-    const back1 = btn('unpick', '', 'Go back', 'wide');
-    if (G.phase === 'bid' && G.pick) return `<div class="pad two">${this.suits().filter(t => this.low(t) <= G.pick).map(t => btn('bidin', t, (t < 4 ? pip(t) : '') + TR[t], t < 4 ? 'light' : 'light wide')).join('')}${back1}</div>`;
-    if (G.phase === 'bid') {
-      let b = ''; for (let n = this.low(0); n <= 8; n++) b += btn('number', n, n, 'num');
-      const c = this.allowed(0).map(i => btn('call', i, CALL[i][0])).join('');
-      return `${b ? `<div class="pad nums">${b}</div>` : ''}${c ? `<div class="pad calls">${c}</div>` : ''}${this.must(0) ? '' : `<div class="pad">${btn('call', '', 'Pass', 'light')}</div>`}`;
+    const led = suit(G2.trick[0].c, G2), w = best(G2), top = pow2(w.c, led, G2), last = G2.trick.length === size(G2) - 1;
+    const wins = asc.filter((c) => pow2(c, led, G2) > top), mate = (w.p + 2) % 4 === p;
+    if (mate && !nil(w.p) && (last || boss(w.c))) return trash;
+    if (!wins.length) return trash;
+    if (last) return wins[0];
+    const sure = wins.filter(boss);
+    if (sure.length) return sure[0];
+    if (suit(wins[0], G2) === T && led !== T) return mate && top > 11 ? trash : wins[0];
+    return !mate && G2.trick.length === 2 ? wins[wins.length - 1] : trash;
+  }, cardHint2 = function(g) {
+    const c = g.bot(0);
+    G.sel = store.set.taps === 2 ? c : null;
+    return `Try the ${say(c)}.`;
+  }, melds2 = function(h) {
+    const out = [];
+    for (let r = 1; r < 14; r++) {
+      const g = h.filter((c) => R(c) === r);
+      if (g.length > 2) out.push(g);
+      if (g.length === 4) for (const x of g) out.push(g.filter((c) => c !== x));
     }
-    if (G.phase === 'trump') return `<div class="pad two">${this.suits().map(t => btn('trump', t, (t < 4 ? pip(t) : '') + TR[t], t < 4 ? 'light' : 'light wide')).join('')}</div>`;
-    if ((G.phase === 'toss' || G.phase === 'give') && G.pass.length === G.need) return `<div class="pad">${btn('swap', '', G.phase === 'toss' ? 'Discard' : 'Give to Rose', 'gold wide')}</div>`;
-    return '';
-  },
-  hint() {
-    if (G.phase === 'bid') { const b = this.botBid(0); G.pick = null; return b ? `I would ${b.call == null ? 'bid ' + bidName(b) : b.call === 2 ? 'bid a moon' : 'call for ' + CALL[b.call][1]}.` : 'I would pass.'; }
-    if (G.phase === 'trump') return `I would choose ${TR[this.best(0)[1]].toLowerCase()}.`;
-    if (G.phase === 'toss') { G.pass = this.low2(0); return 'I would discard what is marked.'; }
-    if (G.phase === 'give') { G.pass = this.high2(0); return 'I would give what is marked.'; }
-    return cardHint(this);
-  },
-  rules() {
-    const s = store.set;
-    return ['You and Rose are partners against Walter and June. These are the rules commonly played in Ontario.',
-      '<b>The cards.</b> Two decks, using only jacks, queens, kings and aces. That makes 32 cards, so everyone gets 8.',
-      `<b>Bidding.</b> Starting left of the dealer, each player bids once or passes. Say how many tricks your side will take and in which suit${s.cNT === 'off' ? '' : ', or no trump'}. Each bid must be a higher number than the last. The lowest bid is ${s.cMin}${s.cNT === 'plus' ? `, or ${s.cMin + 1} in no trump` : ''}. ${s.cStick ? 'If everyone else passes, the dealer must bid.' : 'If everyone passes, the cards are dealt again.'}`,
-      '<b>Trump.</b> The jack of trump (right bower) is the best card. The other jack of the same colour (left bower) is next and counts as trump. Then ace, king, queen.',
-      '<b>Other suits</b> go ace, king, queen, jack. In no trump, every suit goes that way.',
-      '<b>Play.</b> The highest bidder leads. Follow suit if you can. If two of the same card are played, the first one wins.',
-      '<b>Score.</b> Each side gets one point for each trick it takes. If the bidders fall short, they lose the number they bid instead.',
-      s.cCalls === 'off' ? '' : `<b>Playing alone.</b> You must take all 8 tricks while your partner sits out.${s.cCalls === 'all' ? ' <b>Call for 2:</b> trade two cards with your partner, worth 12. <b>Call for 1:</b> trade one card, worth 18.' : ''} <b>Moon:</b> play the cards you were dealt, worth 24. If you miss, you lose that many. The dealer may take the bid by matching another player’s call.`,
-      s.cEnd === 'hands' ? '<b>The game</b> is 8 hands, so everyone deals twice. The higher score wins.' : '<b>The game</b> goes to 52. If both sides get there on the same hand, the bidders win.',
-      'You can match your own house rules in Settings.'];
-  }
-};
-const tc = n => n === 1 ? 'a card' : `${NUM(n)} cards`;
-const tk = n => n === 1 ? '1 trick' : n + ' tricks';
-function cardHint(g) { const c = g.bot(0); G.sel = store.set.taps === 2 ? c : null; return `Try the ${say(c)}.`; }
-
-/* ---------- Spades ---------- */
-const spades = {
-  title: 'Spades', cols: 7,
-  start() { G = { o: { to: store.set.sTo }, score: [0, 0], bags: [0, 0], dealer: Math.floor(Math.random() * 4) }; this.deal(); },
-  deal() {
-    const all = deck(2, 14);
-    Object.assign(G, { all, h: deal(shuffle([...all]), 13), trick: [], played: [], tricks: [0, 0, 0, 0], trump: 0, bids: [null, null, null, null], out: null, done: false, phase: 'bid', sel: null });
-    G.dealer = (G.dealer + 1) % 4; G.turn = (G.dealer + 1) % 4; order(G.h[0], G);
-    G.hand = (G.hand || 0) + 1; group(`Hand ${G.hand}, bidding`); log(`${NAME[G.dealer]} dealt`);
-  },
-  botBid(p) {
-    const h = G.h[p]; let e = 0;
-    for (let s = 0; s < 4; s++) {
-      const r = h.filter(c => S(c) === s).map(R), n = r.length;
-      if (s) { if (r.includes(14)) e += .95; if (r.includes(13) && n > 1) e += .65; if (r.includes(12) && n > 2 && n < 6) e += .25; }
-      else { const hi = r.filter(x => x > 11).length; e += hi * .9 + Math.max(0, n - 3) * .7; if (hi > n - 3 && r.includes(11) && n > 2) e += .3; }
+    for (let s = 0; s < 4; s++) for (let r = 1; r < 12; r++) {
+      const run = [];
+      for (let q = r; q < 14 && h.includes(mk(s, q)); q++) {
+        run.push(mk(s, q));
+        if (run.length > 2) out.push([...run]);
+      }
     }
-    return Math.max(1, Math.min(13, Math.round(e)));
-  },
-  call(p, b) { G.bids[p] = b; log(`${NAME[p]} bid ${b || 'nil'}`); G.turn = (p + 1) % 4; if (G.bids.every(x => x !== null)) { G.phase = 'play'; G.turn = (G.dealer + 1) % 4; } },
-  legal(p) {
-    const h = G.h[p]; if (G.trick.length) return follow(h, G);
-    const o = h.filter(c => S(c)); return G.played.some(c => S(c) === 0) || !o.length ? h : o;
-  },
-  bot(p) { return partnerBot(p, G, this.legal(p)); },
-  auto() { return G.phase === 'bid' && G.turn ? { wait: 1, go: () => this.call(G.turn, this.botBid(G.turn)) } : trickAuto(this); },
-  score() {
-    const rows = [0, 1].map(s => {
-      const ps = [s, s + 2]; let d = 0;
-      for (const p of ps) if (G.bids[p] === 0) d += G.tricks[p] ? -100 : 100;
-      const bid = sum(ps.map(p => G.bids[p])), got = sum(ps.map(p => G.tricks[p]));
-      if (bid) { if (got >= bid) { d += bid * 10 + got - bid; G.bags[s] += got - bid; } else d -= bid * 10; }
-      else { d += got; G.bags[s] += got; }
-      if (G.bags[s] >= 10) { d -= 100; G.bags[s] -= 10; }
-      G.score[s] += d;
-      return [s ? 'Walter and June' : 'You and Rose', d, G.score[s], `bid ${bid}, took ${got}`];
-    });
-    const b = G.bids[0] + G.bids[2], t = G.tricks[0] + G.tricks[2];
-    G.sum = { head: t >= b ? 'You made your bid!' : 'Your bid fell short', line: rows.map(r => `${r[0]}: ${r[3]}.`).join('<br>'), rows };
-    G.phase = 'end';
-    if (G.score.some(x => x >= G.o.to) && G.score[0] !== G.score[1]) { G.win = G.score[0] > G.score[1] ? 0 : 1; G.phase = 'over'; stat('spades', !G.win); G.sum.head = G.win ? 'Walter and June win the game' : 'You and Rose win the game!'; }
-  },
-  info() { const s = q => G.phase === 'bid' ? '' : `${G.tricks[q] + G.tricks[q + 2]} of ${G.bids[q] + G.bids[q + 2]}`; return G.phase === 'bid' ? `<b>${pip(0)}Spades are trump</b><span>Playing to ${G.o.to}</span>` : `<b>Your side: ${s(0)} tricks</b><span>Them: ${s(1)}</span>`; },
-  tag: p => G.bids[p] === null ? (p === G.dealer ? 'Dealer' : '…') : G.phase === 'bid' ? 'Bid ' + (G.bids[p] || 'nil') : `${G.tricks[p]} of ${G.bids[p] || 'nil'}`,
-  scores: () => [['You and Rose', G.score[0]], ['Walter and June', G.score[1]]],
-  msg() { return G.phase === 'bid' ? (G.turn ? `${NAME[G.turn]} is thinking…` : `How many tricks will you take?${G.bids[2] !== null ? ` Rose bid ${G.bids[2] || 'nil'}.` : ''}`) : playMsg(this); },
-  panel() { if (G.phase !== 'bid' || G.turn) return ''; let b = btn('bid', 0, 'Nil', 'num'); for (let i = 1; i < 14; i++) b += btn('bid', i, i, 'num'); return `<div class="pad seven">${b}</div>`; },
-  hint() { return G.phase === 'bid' ? `I would bid ${this.botBid(0)}.` : cardHint(this); },
-  rules: () => ['You and Rose are partners against Walter and June. Everyone gets 13 cards, and spades are always trump.',
-    '<b>Bidding.</b> Say how many tricks you think you will take yourself. Your bid and Rose’s are added together.',
-    '<b>Play.</b> Follow the suit that was led if you can. If you can’t, you may play a spade to win the trick. You can’t lead a spade until one has been played.',
-    '<b>Score.</b> Making your bid earns 10 points for each trick bid, plus 1 for each extra trick. Missing it costs 10 for each trick bid. Every 10 extra tricks costs 100.',
-    '<b>Nil.</b> A bid of nil means you will take no tricks at all. It earns 100, or costs 100 if you take one.',
-    `First side to ${store.set.sTo} wins.`]
-};
-
-/* ---------- Hearts ---------- */
-const pts = c => S(c) === 1 ? 1 : c === mk(0, 12) ? 13 : 0;
-const hearts = {
-  title: 'Hearts', cols: 7,
-  start() { G = { o: { to: store.set.hTo }, score: [0, 0, 0, 0], round: 0 }; this.deal(); },
-  deal() {
-    const all = deck(2, 14);
-    Object.assign(G, { all, h: deal(shuffle([...all]), 13), trick: [], played: [], tricks: [0, 0, 0, 0], got: [0, 0, 0, 0], trump: 9, out: null, done: false, sel: null, pass: [], dir: [1, 3, 2, 0][G.round % 4] });
-    G.round++; order(G.h[0], G); if (G.dir) G.phase = 'pass', G.need = 3; else this.go();
-  },
-  go() { G.phase = 'play'; G.turn = G.h.findIndex(h => h.includes(mk(2, 2))); G.sel = null; },
-  botPass(p) {
-    const h = G.h[p], low = h.filter(c => S(c) === 0 && R(c) < 12).length;
-    const w = c => S(c) === 0 ? (R(c) > 11 ? (low >= 4 ? 5 : R(c) === 12 ? 40 : 30) : 0) : R(c) + (S(c) === 1 ? 2 : 0) + (h.filter(x => S(x) === S(c)).length < 3 ? 2 : 0);
-    return [...h].sort((a, b) => w(b) - w(a)).slice(0, 3);
-  },
-  swap() {
-    const x = [0, 1, 2, 3].map(p => p ? this.botPass(p) : G.pass);
-    const from = (4 - G.dir) % 4; group(`Hand ${G.round}, passing`); log(`You passed ${x[0].map(c => `[${c}]`).join(' ')} to ${NAME[G.dir]}`); log(`${NAME[from]} passed you ${x[from].map(c => `[${c}]`).join(' ')}`);
-    x.forEach((cs, p) => cs.forEach(c => drop(G.h[p], c)));
-    x.forEach((cs, p) => G.h[(p + G.dir) % 4].push(...cs));
-    G.pass = []; order(G.h[0], G); this.go();
-  },
-  legal(p) {
-    const h = G.h[p], first = !G.played.length || (G.played.length < 4 && G.trick.length === G.played.length);
-    if (!G.trick.length) {
-      if (first) return [mk(2, 2)];
-      const o = h.filter(c => S(c) !== 1); return G.played.some(c => S(c) === 1) || !o.length ? h : o;
-    }
-    const f = follow(h, G); if (first && S(f[0]) !== 2) { const o = f.filter(c => !pts(c)); if (o.length) return o; }
-    return f;
-  },
-  bot(p) {
-    const L = this.legal(p), asc = [...L].sort((a, b) => R(a) - R(b)), hi = asc[asc.length - 1], Q = mk(0, 12), qOut = !G.played.includes(Q);
-    if (!G.trick.length) { const o = asc.filter(c => c !== Q && !(qOut && S(c) === 0 && R(c) > 12)); return o[0] ?? asc[0]; }
-    const led = S(G.trick[0].c);
-    if (S(L[0]) !== led) {
-      const w = c => c === Q ? 99 : S(c) === 0 && R(c) > 12 && qOut ? 60 + R(c) : S(c) === 1 ? 20 + R(c) : R(c);
-      return [...L].sort((a, b) => w(b) - w(a))[0];
-    }
-    const top = R(best(G).c), last = G.trick.length === 3, under = asc.filter(c => R(c) < top), safe = asc.filter(c => c !== Q);
-    if (led === 0 && L.includes(Q) && top > 12) return Q;
-    const u = under.filter(c => c !== Q);
-    if (G.played.length < 4) return hi;
-    if (last && !G.trick.some(t => pts(t.c)) && safe.length) return safe[safe.length - 1];
-    if (u.length) return u[u.length - 1];
-    return last && safe.length ? safe[safe.length - 1] : safe[0] ?? asc[0];
-  },
-  took(p, cs) { G.got[p] += sum(cs.map(pts)); },
-  auto() { return trickAuto(this); },
-  score() {
-    const m = G.got.indexOf(26), d = m < 0 ? G.got : G.got.map((_, i) => i === m ? 0 : 26);
-    G.score = G.score.map((s, i) => s + d[i]);
-    G.sum = { head: m < 0 ? (d[0] ? `You took ${d[0]} point${d[0] > 1 ? 's' : ''}` : 'No points for you. Well done!') : m ? `${NAME[m]} shot the moon` : 'You shot the moon!', line: 'The lowest score wins.', rows: d.map((x, i) => [NAME[i], x, G.score[i]]) };
-    G.phase = 'end';
-    if (G.score.some(x => x >= G.o.to)) { G.phase = 'over'; const lo = Math.min(...G.score), w = G.score.indexOf(lo); stat('hearts', !w); G.win = w; G.sum.head = w ? `${NAME[w]} wins the game` : 'You win the game!'; }
-  },
-  info() { return `<b>Your score: ${G.score[0]}</b><span>This hand: ${G.got[0]}</span>`; },
-  tag: p => `Score ${G.score[p]}`,
-  scores: () => null,
-  msg() {
-    if (G.phase === 'pass') { const n = 3 - G.pass.length; return n ? `Choose ${NUM(n)} ${n < 3 ? 'more ' : ''}card${n > 1 ? 's' : ''} to pass to ${NAME[G.dir]}.` : `Ready to pass to ${NAME[G.dir]}.`; }
-    if (!G.turn && !G.played.length && G.sel == null) return 'Your turn. Start with the 2 of clubs.';
-    return playMsg(this);
-  },
-  panel() { return G.phase === 'pass' && G.pass.length === 3 ? `<div class="pad">${btn('swap', '', 'Pass these cards', 'gold wide')}</div>` : ''; },
-  hint() { if (G.phase === 'pass') { G.pass = this.botPass(0); return 'I would pass these three.'; } return cardHint(this); },
-  rules: () => ['Everyone plays for themselves. Try <b>not</b> to take hearts or the queen of spades.',
-    '<b>Passing.</b> Before most hands you choose three cards to give away. High cards are good ones to pass.',
-    '<b>Play.</b> The 2 of clubs starts. Follow the suit that was led if you can. If you can’t, play anything. The highest card of the suit led takes the trick.',
-    'You can’t lead a heart until one has been played on another suit. No points can be played on the first trick unless you have nothing else.',
-    '<b>Score.</b> Each heart is 1 point and the queen of spades is 13. Points are bad!',
-    '<b>Shooting the moon.</b> If one player takes every point, everyone else gets 26 instead.',
-    `The game ends when someone reaches ${store.set.hTo}. The lowest score wins.`]
-};
-
-/* ---------- Crazy Eights ---------- */
-const eights = {
-  title: 'Crazy Eights', cols: 7,
-  start() { G = { wins: [0, 0, 0, 0], first: 0 }; this.deal(); },
-  deal() {
-    const d = shuffle(deck(2, 14)), h = deal(d, 5), stock = d.slice(20); let i = stock.findIndex(c => R(c) !== 8);
-    const top = stock.splice(i, 1)[0];
-    Object.assign(G, { h, stock, pile: [top], suit: S(top), turn: G.first, phase: 'play', trump: 9, drew: false, idle: 0, sel: null, said: '' });
-    G.first = (G.first + 1) % 4; order(G.h[0], G);
-    G.hand = (G.hand || 0) + 1; group(`Hand ${G.hand}`); log(`The first card was [${top}]`);
-  },
-  top: () => G.pile[G.pile.length - 1],
-  ok(c) { return R(c) === 8 || S(c) === G.suit || R(c) === R(this.top()); },
-  legal(p) { return G.h[p].filter(c => this.ok(c)); },
-  put(p, c, s) {
-    drop(G.h[p], c); G.pile.push(c); G.suit = s ?? S(c); G.idle = 0; G.sel = null; G.drew = false;
-    G.said = `${NAME[p]} played the ${say(c)}${R(c) === 8 ? ` and chose ${SUIT[G.suit]}` : ''}.`;
-    log(`${NAME[p]} played [${c}]${R(c) === 8 ? ` and chose {${G.suit}} ${SUIT[G.suit]}` : ''}`);
-    if (!G.h[p].length) this.finish(p); else G.turn = (p + 1) % 4;
-  },
-  finish(p) {
-    G.wins[p]++; stat('eights', !p); G.phase = 'end'; G.win = p;
-    G.sum = { head: p ? `${NAME[p]} is out of cards` : 'You win!', line: 'Hands won so far:', rows: G.wins.map((w, i) => [NAME[i], null, w]) }; logSum();
-  },
-  take(p) {
-    if (!G.stock.length && G.pile.length > 1) { const t = G.pile.pop(); G.stock = shuffle(G.pile); G.pile = [t]; }
-    const c = G.stock.pop();
-    if (c != null) { G.h[p].push(c); if (!p) order(G.h[0], G); }
-    G.drew = true; G.said = `${NAME[p]} drew a card.`; log(c == null ? `${NAME[p]} had no card to draw` : p ? `${NAME[p]} drew a card` : `You drew [${c}]`);
-    if (c == null || !this.ok(c)) this.skip(p, c); else if (!p) note = `You drew the ${say(c)}. You can play it.`;
-  },
-  skip(p, c) {
-    G.drew = false; G.sel = null; G.turn = (p + 1) % 4; if (!p && c != null) G.said = `You drew the ${say(c)}. It doesn’t fit.`;
-    G.idle = c == null ? G.idle + 1 : 0;
-    if (G.idle > 3) { const n = G.h.map(h => h.length); this.finish(n.indexOf(Math.min(...n))); }
-  },
-  bestSuit(p) { const n = [0, 1, 2, 3].map(s => G.h[p].filter(c => S(c) === s && R(c) !== 8).length); return n.indexOf(Math.max(...n)); },
-  bot(p) { const L = this.legal(p), o = L.filter(c => R(c) !== 8); return o.sort((a, b) => R(b) - R(a))[0] ?? L[0]; },
-  auto() {
-    if (G.phase !== 'play' || !G.turn) return null;
-    return { wait: 1.5, go: () => { const p = G.turn, c = this.bot(p); if (c == null) this.take(p); else this.put(p, c, R(c) === 8 ? this.bestSuit(p) : undefined); } };
-  },
-  msg() {
-    if (G.turn) return `${G.said ? G.said + ' ' : ''}${NAME[G.turn]}’s turn…`;
-    if (G.sel != null) return `Tap the ${say(G.sel)} again to play it.`;
-    return `${G.said ? G.said + ' ' : ''}${this.legal(0).length ? 'Your turn.' : 'Nothing fits. Tap the deck to draw.'}`;
-  },
-  hint() { if (!this.legal(0).length) return 'Nothing fits. Tap the deck to draw a card.'; return cardHint(this); },
-  rules: () => ['Be the first to get rid of all your cards.',
-    '<b>Your turn.</b> Play a card that matches the top card’s suit or its number.',
-    '<b>Eights are wild.</b> You can play an 8 at any time, and then you choose the suit.',
-    'If nothing fits, tap the deck to draw one card. If that card fits you may play it. If not, your turn ends.']
-};
-
-/* ---------- Gin Rummy ---------- */
-const worthOf = c => Math.min(10, R(c)), byRank = (a, b) => R(a) - R(b) || S(a) - S(b);
-function melds(h) {
-  const out = [];
-  for (let r = 1; r < 14; r++) { const g = h.filter(c => R(c) === r); if (g.length > 2) out.push(g); if (g.length === 4) for (const x of g) out.push(g.filter(c => c !== x)); }
-  for (let s = 0; s < 4; s++) for (let r = 1; r < 12; r++) { const run = []; for (let q = r; q < 14 && h.includes(mk(s, q)); q++) { run.push(mk(s, q)); if (run.length > 2) out.push([...run]); } }
-  return out;
-}
-function arrange(h) {
-  const all = melds(h); let b = { pts: 999 };
-  (function rec(i, left, used) {
-    const p = sum(left.map(worthOf)); if (p < b.pts) b = { pts: p, melds: used, loose: left };
-    for (let j = i; j < all.length; j++) if (all[j].every(c => left.includes(c))) rec(j + 1, left.filter(c => !all[j].includes(c)), [...used, all[j]]);
-  })(0, h, []);
-  b.loose = [...b.loose].sort(byRank); return b;
-}
-const without = (h, c) => h.filter(x => x !== c);
-const gin = {
-  title: 'Gin Rummy', cols: 6,
-  start() { G = { score: [0, 0], dealer: Math.random() < .5 ? 0 : 1 }; this.deal(); },
-  deal() {
-    const d = shuffle(deck(1, 13)); G.dealer = 1 - G.dealer;
-    Object.assign(G, { h: [d.slice(0, 10), d.slice(10, 20)], pile: [d[20]], stock: d.slice(21), turn: 1 - G.dealer, phase: 'draw', sel: null, took: null, fresh: null, said: '' });
-    G.hand = (G.hand || 0) + 1; group(`Hand ${G.hand}`); log(`The first card on the pile was [${d[20]}]`);
-  },
-  top: () => G.pile[G.pile.length - 1],
-  draw(p, up) { const c = up ? G.pile.pop() : G.stock.pop(); G.h[p].push(c); G.took = up ? c : null; G.fresh = c; G.phase = 'discard'; log(up ? `${NAME[p * 2]} took [${c}] from the pile` : p ? 'Rose drew from the deck' : `You drew [${c}] from the deck`); if (p) G.said = up ? `Rose took the ${say(c)}. ` : 'Rose drew from the deck. '; },
-  best(p) { // best discard
-    const o = G.h[p].filter(c => c !== G.took).map(c => [arrange(without(G.h[p], c)).pts, c]);
-    return o.sort((a, b) => a[0] - b[0] || worthOf(b[1]) - worthOf(a[1]))[0];
-  },
-  want(p) { const c = this.top(), now = arrange(G.h[p]).pts, h = [...G.h[p], c]; const a = arrange(h); return a.melds.some(m => m.includes(c)) && Math.min(...G.h[p].map(x => arrange(without(h, x)).pts)) < now; },
-  toss(p, c, knock) {
-    drop(G.h[p], c); G.pile.push(c); G.sel = null; G.took = null; G.fresh = null;
-    if (p) G.said += `Rose threw away the ${say(c)}. `;
-    log(`${NAME[p * 2]} threw away [${c}]`);
-    if (knock) { log(`<b>${NAME[p * 2]} ${arrange(G.h[p]).pts ? 'knocked' : 'called gin'}</b>`); this.showdown(p); logSum(); return; }
-    if (G.stock.length <= 2) { G.phase = 'end'; G.sum = { head: 'Nobody wins this hand', line: 'The deck ran out, so there is no score.', rows: this.rows([0, 0]) }; logSum(); return; }
-    G.turn = 1 - p; G.phase = 'draw'; if (!p) G.said = '';
-  },
-  rows: d => [['You', d[0], G.score[0]], ['Rose', d[1], G.score[1]]],
-  showdown(p) {
-    const q = 1 - p, a = arrange(G.h[p]), b = arrange(G.h[q]); let loose = b.loose, d = [0, 0], head;
-    if (a.pts) { const ms = a.melds.map(m => [...m]); let hit = true;
-      while (hit) { hit = false; for (const c of loose) { const m = ms.find(m => R(m[0]) === R(m[1]) ? R(c) === R(m[0]) : S(c) === S(m[0]) && (R(c) === R(m[0]) - 1 || R(c) === R(m[m.length - 1]) + 1));
-        if (m) { m.push(c); m.sort(byRank); loose = without(loose, c); hit = true; break; } } } }
-    const lp = sum(loose.map(worthOf)), you = p === 0;
-    if (!a.pts) { d[p] = lp + 25; head = you ? 'Gin! You win the hand' : 'Rose has gin'; }
-    else if (lp <= a.pts) { d[q] = a.pts - lp + 25; head = you ? 'Rose undercut you' : 'You undercut Rose!'; }
-    else { d[p] = lp - a.pts; head = you ? 'You win the hand!' : 'Rose wins the hand'; }
-    G.score = [G.score[0] + d[0], G.score[1] + d[1]];
-    G.sum = { head, line: `Leftover points: ${you ? 'you' : 'Rose'} ${a.pts}, ${you ? 'Rose' : 'you'} ${lp}.`, rows: this.rows(d), show: arrange(G.h[1]) };
-    G.phase = 'end'; if (G.score.some(x => x >= 100)) { G.phase = 'over'; G.win = G.score[0] >= 100 ? 0 : 1; stat('gin', !G.win); G.sum.head = G.win ? 'Rose wins the game' : 'You win the game!'; }
-  },
-  auto() {
-    if (G.turn !== 1) return null;
-    if (G.phase === 'draw') return { wait: 1.3, go: () => this.draw(1, this.want(1)) };
-    if (G.phase === 'discard') return { wait: 1.5, go: () => { const [p, c] = this.best(1); this.toss(1, c, p <= 10); } };
-    return null;
-  },
-  msg() {
-    if (G.turn) return (G.said || '') + 'Rose is thinking…';
-    if (G.phase === 'draw') return `${G.said}Take a card from the deck or the pile.`;
-    if (G.sel != null) return `Throw away the ${say(G.sel)}?`;
-    return `You drew the ${say(G.fresh)}. Tap a card to throw away.`;
-  },
-  hint() {
-    if (G.phase === 'draw') return this.want(0) ? `Take the ${say(this.top())} from the pile.` : 'Draw from the deck.';
-    const [p, c] = this.best(0); G.sel = c; return `Throw away the ${say(c)}${p === 0 ? ' and call gin!' : p <= 10 ? ' and knock.' : '.'}`;
-  },
-  rules: () => ['You play against Rose. Collect groups so that you have few leftover points.',
-    '<b>Groups</b> are three or four of the same number, or three or more in a row of the same suit. The ace is low.',
-    '<b>Your turn.</b> Take the top card of the deck or the pile. Then throw one card away. The app sorts your groups for you.',
-    '<b>Leftover points.</b> Cards not in a group count against you. Face cards are 10, aces are 1.',
-    '<b>Knocking.</b> With 10 points or less left over, you can knock to end the hand. The lower leftover count scores the difference. If Rose matches or beats you, she gets it plus 25.',
-    '<b>Gin.</b> Nothing left over earns 25 extra.', 'First to 100 wins.']
-};
-
-/* ---------- Solitaire ---------- */
-const red = c => S(c) & 1;
-const klondike = {
-  title: 'Solitaire',
-  start() {
-    const d = shuffle(deck(1, 13)), t = []; for (let i = 0; i < 7; i++) { const x = d.splice(0, i + 1); t.push({ d: x.slice(0, i), u: x.slice(i) }); }
-    G = { draw: store.set.kDraw, b: { stock: d, waste: [], f: [[], [], [], []], t }, hist: [], moves: 0, phase: 'play', sel: null, hint: null };
-  },
-  snap() { G.hist.push(JSON.stringify(G.b)); if (G.hist.length > 120) G.hist.shift(); },
-  cards(src) { const b = G.b; if (src === 'w') return b.waste.slice(-1); if (src[0] === 'f') return b.f[+src[1]].slice(-1); const [i, j] = src.slice(1).split('.'); return b.t[i].u.slice(j); },
-  dests(src) {
-    const b = G.b, cs = this.cards(src), c = cs[0]; if (c == null) return [];
-    const out = []; if (cs.length === 1 && src[0] !== 'f' && b.f[S(c)].length === R(c) - 1) out.push('f' + S(c));
-    let gap = false; const from = src[0] === 't' ? src[1] : null, bare = from !== null && src.endsWith('.0') && !b.t[from].d.length;
-    b.t.forEach((t, i) => {
-      if (String(i) === from) return; const top = t.u[t.u.length - 1];
-      if (top == null) { if (R(c) === 13 && !gap && !bare) { out.push('t' + i); gap = true; } }
-      else if (red(top) !== red(c) && R(top) === R(c) + 1) out.push('t' + i);
-    });
     return out;
-  },
-  move(src, dst) {
-    this.snap(); const b = G.b, cs = this.cards(src);
-    if (src === 'w') b.waste.pop(); else if (src[0] === 'f') b.f[+src[1]].pop();
-    else { const t = b.t[+src[1]]; t.u.length -= cs.length; if (!t.u.length && t.d.length) t.u.push(t.d.pop()); }
-    if (dst[0] === 'f') b.f[+dst[1]].push(...cs); else b.t[+dst[1]].u.push(...cs);
-    G.moves++; G.sel = null; G.hint = null; this.check();
-  },
-  check() { if (G.b.f.every(f => f.length === 13) && G.phase !== 'over') { G.phase = 'over'; G.win = 0; stat('klondike', true); G.sum = { head: 'You won!', line: `You finished in ${G.moves} moves.`, rows: [] }; } },
-  turnCard() {
-    const b = G.b; if (!b.stock.length && !b.waste.length) return; this.snap(); G.sel = null; G.hint = null; G.moves++;
-    if (b.stock.length) for (let i = 0; i < G.draw && b.stock.length; i++) b.waste.push(b.stock.pop()); else b.stock = b.waste.splice(0).reverse();
-  },
-  undo() { if (G.hist.length) { G.b = JSON.parse(G.hist.pop()); G.sel = null; G.hint = null; G.run = false; note = 'Last move undone.'; } else note = 'Nothing to undo yet.'; },
-  tap(src) {
-    if (G.sel === src) { G.sel = null; return; }
-    const d = this.dests(src); G.hint = null;
-    if (!d.length) { G.sel = null; note = `The ${say(this.cards(src)[0])} has nowhere to go right now.`; }
-    else if (d.length === 1 && store.set.taps !== 9) this.move(src, d[0]);
-    else { G.sel = src; note = 'Tap one of the glowing spots.'; }
-  },
-  find() { // best move, as [from, to] | 'deck' | null
-    const b = G.b, lo = Math.min(...b.f.map(f => f.length)), tops = b.t.map((t, i) => t.u.length ? `t${i}.${t.u.length - 1}` : null).filter(Boolean);
-    const srcs = [...(b.waste.length ? ['w'] : []), ...tops], up = s => this.dests(s).find(d => d[0] === 'f');
-    for (const s of srcs) if (up(s) && R(this.cards(s)[0]) <= lo + 2) return [s, up(s)];
-    const order = b.t.map((t, i) => i).filter(i => b.t[i].u.length).sort((x, y) => b.t[y].d.length - b.t[x].d.length);
-    const kings = [...b.waste, ...b.stock].some(c => R(c) === 13) || b.t.some(t => t.d.length && R(t.u[0]) === 13);
-    for (const i of order) { const s = `t${i}.0`, d = this.dests(s).find(d => d[0] === 't'); if (d && (b.t[i].d.length || kings)) return [s, d]; }
-    if (b.waste.length) { const d = this.dests('w').find(d => d[0] === 't'); if (d) return ['w', d]; }
-    for (const s of srcs) if (up(s)) return [s, up(s)];
-    const fits = c => b.f[S(c)].length === R(c) - 1 || b.t.some(t => { const q = t.u[t.u.length - 1]; return q == null ? R(c) === 13 : red(q) !== red(c) && R(q) === R(c) + 1; });
-    if ([...b.stock, ...b.waste].some(fits)) return 'deck';
-    return null;
-  },
-  hint() {
-    const m = this.find(); if (!m) { G.hint = null; return 'I can’t find a helpful move. Try Undo, or deal a new game.'; }
-    if (m === 'deck') { G.hint = ['s']; return G.b.stock.length ? 'Turn over a card from the deck.' : 'Turn the deck back over.'; }
-    G.hint = m; const c = this.cards(m[0])[0]; return m[1][0] === 'f' ? `Move the ${say(c)} up to its pile.` : `Move the ${say(c)} to the glowing spot.`;
-  },
-  ready: () => G.phase === 'play' && G.b.t.every(t => !t.d.length),
-  auto() {
-    if (!G.run || G.phase !== 'play') return null;
-    return { wait: .08, go: () => { const b = G.b; for (const a of [...b.t.map(t => t.u), b.waste]) { const c = a[a.length - 1]; if (c != null && b.f[S(c)].length === R(c) - 1) { b.f[S(c)].push(a.pop()); return this.check(); } }
-      for (const a of [b.stock, b.waste]) for (const c of a) if (b.f[S(c)].length === R(c) - 1) { drop(a, c); b.f[S(c)].push(c); return this.check(); }
-      G.run = false; } };
-  },
-  msg() { return G.run ? 'Finishing up for you…' : this.ready() ? 'Every card is face up. Nearly there!' : 'Tap a card to move it, or drag it.'; },
-  rules: () => ['Move all the cards to the four piles at the top left. Each pile is one suit, going up from ace to king.',
-    '<b>On the table,</b> build down in number, switching red and black. A black 6 goes on a red 7.',
-    'You can move a whole run of cards together. Only a king can go in an empty column.',
-    `<b>The deck</b> is at the top right. Tap it to turn over ${store.set.kDraw === 3 ? 'three cards' : 'a card'}. When it runs out, tap it to go through again.`,
-    '<b>Moving.</b> Tap a card and it goes where it fits. If it fits in more than one place, those spots glow and you choose. You can also drag cards.',
-    'Not every deal can be won, so don’t worry if you get stuck.']
-};
-
-const games = { euchre, klondike, hearts, spades, gin, eights };
-
-/* ---------- drawing ---------- */
-const $ = q => document.querySelector(q);
-const btn = (a, v, t, cl = '') => `<button class="b ${cl}" data-a="${a}" data-v="${v}">${t}</button>`;
-const face = (c, o = {}) => c == null ? '' : `<${o.a ? 'button' : 'div'} class="c s${S(c)} ${o.cl || ''}" ${o.a ? `data-a="${o.a}" data-v="${o.v ?? c}"` : 'role="img"'} aria-label="${say(c)}${o.off ? ', can’t be played now' : ''}" ${o.st || ''}><i>${rk(c)}</i>${pip(S(c))}</${o.a ? 'button' : 'div'}>`;
-const back = (o = {}) => `<${o.a ? 'button' : 'div'} class="c back ${o.cl || ''}" ${o.a ? `data-a="${o.a}" data-v=""` : ''} aria-label="${o.l || 'Face-down card'}" ${o.st || ''}></${o.a ? 'button' : 'div'}>`;
-
-const TILES = [['euchre', [mk(1, 11), mk(3, 11)], 'Bid and play with a partner'], ['klondike', [mk(0, 13), mk(1, 12)], 'The classic, one player'], ['hearts', [mk(1, 14), mk(0, 12)], 'Don’t take the hearts'], ['spades', [mk(0, 14), mk(0, 13)], 'Partners, spades are trump'], ['gin', [mk(3, 7), mk(3, 8)], 'Collect sets and runs'], ['eights', [mk(2, 8), mk(3, 8)], 'Match, or play an eight']];
-function home() {
-  return `<main class="home"><header><div class="fan" aria-hidden="true">${[mk(0, 13), mk(1, 12), mk(2, 11), mk(3, 14)].map((c, i) => face(c, { cl: 'f' + i })).join('')}</div><h1>Card Table</h1></header>
-  <nav>${TILES.map(([g, cs, t]) => `<button class="tile" data-a="open" data-v="${g}"><span class="duo">${cs.map(c => face(c)).join('')}</span><strong>${games[g].title}</strong><span>${t}</span>${store.games[g] && !['over'].includes(store.games[g].phase) ? '<em>Game in progress</em>' : ''}</button>`).join('')}</nav>
-  <footer>${btn('sheet', 'settings', 'Settings', 'light wide')}</footer></main>`;
-}
-const picking = () => G.phase === 'pass' || ((G.phase === 'toss' || G.phase === 'give') && !G.turn);
-function handHTML(h, g) {
-  const mine = G.phase === 'play' && !G.turn && !G.done, L = mine ? g.legal(0) : null, pass = picking();
-  return `<div class="hand" style="--n:${g.cols}">${h.map(c => { const off = L && !L.includes(c), up = G.sel === c || (pass && G.pass.includes(c)); return face(c, { a: 'card', off, cl: (off ? 'off ' : '') + (up ? 'up ' : '') + (mine && !off ? 'lit' : '') }); }).join('')}</div>`;
-}
-const seat = (g, p) => `<div class="seat ${G.turn === p && G.phase !== 'pass' ? 'on' : ''}"><b>${NAME[p]}</b>${p === 2 && g !== hearts ? '<small>(Your Partner)</small>' : ''}<span>${g.tag(p)}</span></div>`;
-function trickTable(g) {
-  const w = G.done ? best(G).p : -1, at = p => { const i = G.trick.findIndex(t => t.p === p), t = G.trick[i]; return `<div class="spot p${p}">${t ? face(t.c, { cl: (w === p ? 'won ' : '') + (i === G.trick.length - 1 && !G.done ? 'in' : '') }) + (i === 0 ? '<em>Led</em>' : '') : ''}</div>`; };
-  const sc = g.scores();
-  const pn = g.panel();
-  return `${sc ? `<div class="scores">${sc.map(s => `<div>${s[0]}<b>${s[1]}</b></div>`).join('')}</div>` : ''}<div class="info">${g.info()}</div>
-  <div class="table"><div class="seats">${seat(g, 1)}${seat(g, 2)}${seat(g, 3)}</div>${pn && G.phase !== 'pass' ? '' : `<div class="trick">${[2, 1, 3, 0].map(at).join('')}</div>`}</div>${msgBar(g)}${pn}${handHTML(G.h[0], g)}`;
-}
-const human = g => g === klondike ? !G.run : (G.turn === 0 && !G.done) || G.phase === 'pass';
-function msgBar(g) { return `<div class="msg"><p>${note || g.msg()}</p>${human(g) && G.phase !== 'end' && G.phase !== 'over' ? btn('hint', '', 'Hint', 'light') : ''}${waiting() ? btn('next', '', 'Next', 'gold') : ''}</div>`; }
-function eightsTable(g) {
-  const my = !G.turn && G.phase === 'play', none = my && !G.drew && !g.legal(0).length;
-  return `<div class="info"><b>Suit to match: ${pip(G.suit)}${TR[G.suit]}</b></div><div class="table"><div class="seats">${[1, 2, 3].map(p => `<div class="seat ${G.turn === p ? 'on' : ''}"><b>${NAME[p]}</b><span>${G.h[p].length === 1 ? '1 card!' : G.h[p].length + ' cards'}</span></div>`).join('')}</div>
-  <div class="piles"><div>${back({ a: 'take', l: 'Deck, tap to draw', cl: none ? 'glow' : '' })}<span>Draw</span></div><div>${face(g.top(), { cl: 'in' })}<span>Play here</span></div></div></div>${msgBar(g)}${my && G.drew ? `<div class="pad">${btn('keep', '', 'Keep it and end my turn', 'wide')}</div>` : ''}${handHTML(G.h[0], g)}`;
-}
-function ginTable(g) {
-  const a = arrange(G.h[0]), my = !G.turn && (G.phase === 'draw' || G.phase === 'discard'), dr = my && G.phase === 'draw', ds = my && G.phase === 'discard';
-  const one = c => face(c, { a: 'card', cl: (G.sel === c ? 'up ' : '') + (c === G.fresh && G.sel == null && !G.turn ? 'new' : '') });
-  let pad = '';
-  if (ds && G.sel != null && G.sel !== G.took) { const p = arrange(without(G.h[0], G.sel)).pts; pad = `<div class="pad two">${btn('toss', '', 'Throw away', 'gold' + (p > 10 ? ' wide' : ''))}${p <= 10 ? btn('knock', '', p ? `Knock with ${p}` : 'Gin!', 'gold') : ''}</div>`; }
-  return `<div class="scores"><div>You<b>${G.score[0]}</b></div><div>Rose<b>${G.score[1]}</b></div></div>
-  <div class="table"><div class="piles"><div>${back({ a: 'gdraw', l: 'Deck, tap to draw', cl: dr ? 'glow' : '' })}<span>Deck</span></div><div>${G.pile.length ? face(g.top(), { a: 'gtake', cl: dr ? 'glow' : '' }) : '<div class="c none"></div>'}<span>Pile</span></div></div></div>
-  ${msgBar(g)}${pad}<div class="hand gin" style="--n:6">${a.melds.map(m => `<div class="meld">${m.map(one).join('')}</div>`).join('')}${a.loose.map(one).join('')}</div><div class="info"><b>Leftover points: ${a.pts}</b><span>First to 100</span></div>`;
-}
-function klondikeTable(g) {
-  const b = G.b, d = G.sel ? g.dests(G.sel) : G.hint && G.hint[1] ? [G.hint[1]] : [], from = G.sel || (G.hint && G.hint[0]);
-  const gl = x => d.includes(x) ? 'glow' : '', W = G.draw === 3 ? b.waste.slice(-3) : b.waste.slice(-1);
-  const src = (c, s, cl, st) => face(c, { a: 'k', v: s, cl, st });
-  return `<div class="info"><b>Moves: ${G.moves}</b><span>${b.stock.length} left in deck</span></div><div class="kl"><div class="kt">${b.f.map((f, i) => `<div data-d="f${i}" class="slot ${gl('f' + i)}" ${G.sel && gl('f' + i) ? `data-a="kd" data-v="f${i}"` : ''}>${f.length ? src(f[f.length - 1], 'f' + i, gl('f' + i)) : pip(i)}</div>`).join('')}
-  <div class="waste">${W.map((c, i) => i === W.length - 1 ? src(c, 'w', from === 'w' ? 'up' : '', `style="right:0"`) : face(c, { st: `style="right:${(W.length - 1 - i) * 42}%"` })).join('')}</div>
-  ${b.stock.length ? back({ a: 'kturn', l: 'Deck, tap to turn a card', cl: from === 's' ? 'glow' : '' }) : `<button class="slot again ${from === 's' ? 'glow' : ''}" data-a="kturn" data-v="" aria-label="Go through the deck again">↻</button>`}</div>
-  <div class="kb">${b.t.map((t, i) => `<div class="col ${!t.u.length ? 'slot ' + gl('t' + i) : ''}" data-d="t${i}" ${G.sel && gl('t' + i) ? `data-a="kd" data-v="t${i}"` : ''}>${t.d.map(() => back({ cl: 'dn' })).join('')}${t.u.map((c, j) => { const s = `t${i}.${j}`, picked = from && from[0] === 't' && +from[1] === i && j >= +from.slice(3); return src(c, s, (picked ? 'up ' : '') + (j === t.u.length - 1 ? gl('t' + i) : '')); }).join('')}</div>`).join('')}</div></div>
-  ${msgBar(g)}<div class="pad two">${g.ready() && !G.run ? btn('finish', '', 'Finish for me', 'gold wide') : ''}${btn('undo', '', 'Undo', 'light')}${btn('ask', '', 'New game', 'light')}</div>`;
-}
-function endSheet(g) {
-  const s = G.sum, over = G.phase === 'over', k = Object.keys(games).find(x => games[x] === g);
-  return `<h2>${s.head}</h2><p>${s.line}</p>${s.rows.length ? `<table>${s.rows.map(r => `<tr><td>${r[0]}</td>${r[1] === null ? '' : `<td>${r[1] > 0 ? '+' : ''}${r[1]}</td>`}<td><b>${r[2]}</b></td></tr>`).join('')}</table>` : ''}${s.show ? `<p>Rose’s hand:</p><div class="hand mini" style="--n:7">${[...s.show.melds.flat(), ...s.show.loose].map(c => face(c)).join('')}</div>` : ''}${over ? `<p>${wonLine(k)}</p>` : ''}
-  ${over ? btn('new', '', 'Play again', 'gold wide') : btn('deal', '', 'Next hand', 'gold wide')}${btn('home', '', 'Back to all games', 'light wide')}`;
-}
-const pickRow = (k, label, opts) => `<fieldset><legend>${label}</legend>${opts.map(([v, t]) => `<button class="opt" data-a="set" data-v='${JSON.stringify([k, v])}' aria-pressed="${store.set[k] === v}">${t}</button>`).join('')}</fieldset>`;
-const chips = t => t.replace(/\[(\d+)\]/g, (_, c) => `<span class="chip s${S(+c)}" role="img" aria-label="the ${say(+c)}">${rk(+c)}${pip(S(+c))}</span>`).replace(/\{(\d)\}/g, (_, x) => `<span class="chip s${x}">${pip(+x)}</span>`);
-const sheets = {
-  settings: () => `<h2>Settings</h2>${pickRow('size', 'Text size', [['large', 'Large'], ['xl', 'Extra large']])}${pickRow('taps', 'To play a card', [[2, 'Tap twice'], [1, 'Tap once']])}${pickRow('speed', 'Speed of the other players', [['slow', 'Slow'], ['normal', 'Normal'], ['fast', 'Fast']])}${pickRow('trick', 'After each trick', [['auto', 'Carry on by itself'], ['tap', 'Wait until I tap']])}
-  <h3>Bid Euchre house rules</h3>${pickRow('cMin', 'Lowest bid', [1, 2, 3, 4].map(n => [n, n]))}${pickRow('cNT', 'No trump', [['same', 'Same lowest bid'], ['plus', 'One trick higher'], ['off', 'Not used']])}${pickRow('cCalls', 'Playing alone', [['all', 'Calls and moon'], ['moon', 'Moon only'], ['off', 'Not used']])}${pickRow('cStick', 'If everyone passes', [[false, 'Deal again'], [true, 'Dealer must bid']])}${pickRow('cEnd', 'Length of game', [['hands', '8 hands'], ['points', 'First to 52']])}
-  <h3>Other games</h3>${pickRow('kDraw', 'Solitaire: turn over', [[1, 'One card'], [3, 'Three cards']])}${pickRow('hTo', 'Hearts: play to', [[50, 50], [100, 100]])}${pickRow('sTo', 'Spades: play to', [[150, 150], [250, 250], [500, 500]])}<p>Rule changes start with your next new game.</p>${btn('close', '', 'Done', 'gold wide')}`,
-  menu: () => `<h2>${games[cur].title}</h2>${btn('sheet', 'rules', 'How to play', 'light wide')}${btn('ask', '', 'Start a new game', 'light wide')}${btn('sheet', 'settings', 'Settings', 'light wide')}${btn('home', '', 'Back to all games', 'light wide')}${btn('close', '', 'Keep playing', 'gold wide')}`,
-  rules: () => `<h2>How to play ${games[cur].title}</h2>${games[cur].rules().filter(Boolean).map(t => `<p>${t}</p>`).join('')}${btn('close', '', 'Got it', 'gold wide')}`,
-  ask: () => `<h2>Start a new game?</h2><p>The game you are playing now will be lost.</p>${btn('close', '', 'No, keep playing', 'gold wide')}${btn('new', '', 'Yes, start new', 'light wide')}`,
-  log: () => `<h2>What has happened</h2>${G.log?.length ? '<p>The newest is at the top.</p>' + [...G.log].reverse().filter(x => x[1].length).map(([t, l]) => `<div class="log"><h3>${t}</h3><ul>${l.map(x => `<li>${chips(x)}</li>`).join('')}</ul></div>`).join('') : '<p>Nothing yet.</p>'}${btn('close', '', 'Close log', 'gold wide stay')}`,
-  suit: () => `<h2>Choose the suit</h2><div class="pad two">${[0, 1, 2, 3].map(s => btn('wild', s, pip(s) + TR[s], 'light')).join('')}</div>${btn('close', '', 'Go back', 'light wide')}`
-};
-function render() {
-  const root = document.documentElement; root.classList.toggle('xl', store.set.size === 'xl');
-  const app = $('#app'), old = $('.sheet')?.scrollTop || 0, was = app.dataset.sheet, ps = scrollY; let h;
-  if (!cur) h = home();
-  else { const g = games[cur]; h = `<main class="play ${cur}"><header class="bar">${btn('home', '', '‹ Games', 'light')}<h1${g === klondike ? '' : ' class="side"'}>${g.title}</h1>${g === klondike ? '' : btn('sheet', 'log', 'Show Log', 'light')}${btn('sheet', 'menu', 'Menu', 'light')}</header>${g === klondike ? klondikeTable(g) : g === gin ? ginTable(g) : g === eights ? eightsTable(g) : trickTable(g)}</main>`; }
-  const end = cur && !sheet && (G.phase === 'end' || G.phase === 'over'), name = sheet || (end ? 'end' : '');
-  if (name) h += `<div class="shade"><section class="sheet" role="dialog" aria-modal="true">${end ? endSheet(games[cur]) : sheets[sheet]()}</section></div>`;
-  app.innerHTML = h; app.dataset.sheet = name;
-  if (name) { app.querySelector('main').inert = true; if (was === name) $('.sheet').scrollTop = old; }
-  if (!name && was === '') scrollTo(0, ps);
-  const m = $('.msg p'); $('#live').textContent = name ? $('.sheet h2').textContent : m ? m.textContent : '';
-  if (cur === 'klondike') fan();
-}
-function fan() { // squeeze long columns so they always fit
-  const kb = $('.kb'); if (!kb) return; const H = kb.clientHeight;
-  for (const col of kb.children) {
-    const cs = [...col.querySelectorAll('.c')]; if (!cs.length) continue; const w = cs[0].offsetWidth, h = cs[0].offsetHeight, dn = cs.filter(c => c.classList.contains('dn')).length, up = cs.length - dn;
-    let a = w * .2, b = w * .56; const need = dn * a + (up - 1) * b + h; if (need > H) { const k = Math.max(.3, (H - h) / (need - h)); a *= k; b *= k; }
-    let y = 0; cs.forEach((c, i) => { c.style.top = y + 'px'; y += i < dn ? a : b; });
+  }, arrange2 = function(h) {
+    const all = melds2(h);
+    let b = { pts: 999 };
+    (function rec(i, left, used) {
+      const p = sum(left.map(worthOf));
+      if (p < b.pts) b = { pts: p, melds: used, loose: left };
+      for (let j = i; j < all.length; j++) if (all[j].every((c) => left.includes(c))) rec(j + 1, left.filter((c) => !all[j].includes(c)), [...used, all[j]]);
+    })(0, h, []);
+    b.loose = [...b.loose].sort(byRank);
+    return b;
+  }, home2 = function() {
+    return `<main class="home"><header><div class="fan" aria-hidden="true">${[mk(0, 13), mk(1, 12), mk(2, 11), mk(3, 14)].map((c, i) => face(c, { cl: "f" + i })).join("")}</div><h1>Card Table</h1></header>
+  <nav>${TILES.map(([g, cs, t]) => `<button class="tile" data-a="open" data-v="${g}"><span class="duo">${cs.map((c) => face(c)).join("")}</span><strong>${games[g].title}</strong><span>${t}</span>${store.games[g] && !["over"].includes(store.games[g].phase) ? "<em>Game in progress</em>" : ""}</button>`).join("")}</nav>
+  <footer>${btn("sheet", "settings", "Settings", "light wide")}</footer></main>`;
+  }, handHTML2 = function(h, g) {
+    const mine = G.phase === "play" && !G.turn && !G.done, L = mine ? g.legal(0) : null, pass = picking();
+    return `<div class="hand" style="--n:${g.cols}">${h.map((c) => {
+      const off = L && !L.includes(c), up = G.sel === c || pass && G.pass.includes(c);
+      return face(c, { a: "card", off, cl: (off ? "off " : "") + (up ? "up " : "") + (mine && !off ? "lit" : "") });
+    }).join("")}</div>`;
+  }, trickTable2 = function(g) {
+    const w = G.done ? best(G).p : -1, at = (p) => {
+      const i = G.trick.findIndex((t2) => t2.p === p), t = G.trick[i];
+      return `<div class="spot p${p}${t ? " full" : ""}">${t ? face(t.c, { cl: (w === p ? "won " : "") + (i === G.trick.length - 1 && !G.done ? "in" : "") }) + (i === 0 ? "<em>Led</em>" : "") : ""}</div>`;
+    };
+    const sc = g.scores();
+    const pn = g.panel();
+    return `${sc ? `<div class="scores">${sc.map((s) => `<div>${s[0]}<b>${s[1]}</b></div>`).join("")}</div>` : ""}<div class="info">${g.info()}</div>
+  <div class="table"><div class="seats">${seat(g, 1)}${seat(g, 2)}${seat(g, 3)}</div>${pn && G.phase !== "pass" ? "" : `<div class="trick">${[2, 1, 3, 0].map(at).join("")}</div>`}</div>${msgBar2(g)}${pn}${handHTML2(G.h[0], g)}`;
+  }, msgBar2 = function(g) {
+    return `<div class="msg"><p>${note || g.msg()}</p>${human(g) && G.phase !== "end" && G.phase !== "over" ? btn("hint", "", "Hint", "light") : ""}${waiting() ? btn("next", "", "Next", "gold") : ""}</div>`;
+  }, eightsTable2 = function(g) {
+    const my = !G.turn && G.phase === "play", none = my && !G.drew && !g.legal(0).length;
+    return `<div class="info"><b>Suit to match: ${pip(G.suit)}${TR[G.suit]}</b></div><div class="table"><div class="seats">${[1, 2, 3].map((p) => `<div class="seat ${G.turn === p ? "on" : ""}"><b>${NAME[p]}</b><span>${G.h[p].length === 1 ? "1 card!" : G.h[p].length + " cards"}</span></div>`).join("")}</div>
+  <div class="piles"><div>${back({ a: "take", l: "Deck, tap to draw", cl: none ? "glow" : "" })}<span>Draw</span></div><div>${face(g.top(), { cl: "in" })}<span>Play here</span></div></div></div>${msgBar2(g)}${my && G.drew ? `<div class="pad">${btn("keep", "", "Keep it and end my turn", "wide")}</div>` : ""}${handHTML2(G.h[0], g)}`;
+  }, ginTable2 = function(g) {
+    const a = arrange2(G.h[0]), my = !G.turn && (G.phase === "draw" || G.phase === "discard"), dr2 = my && G.phase === "draw", ds = my && G.phase === "discard";
+    const one = (c) => face(c, { a: "card", cl: (G.sel === c ? "up " : "") + (c === G.fresh && G.sel == null && !G.turn ? "new" : "") });
+    let pad = "";
+    if (ds && G.sel != null && G.sel !== G.took) {
+      const p = arrange2(without(G.h[0], G.sel)).pts;
+      pad = `<div class="pad two">${btn("toss", "", "Throw away", "gold" + (p > 10 ? " wide" : ""))}${p <= 10 ? btn("knock", "", p ? `Knock with ${p}` : "Gin!", "gold") : ""}</div>`;
+    }
+    return `<div class="scores"><div>You<b>${G.score[0]}</b></div><div>Rose<b>${G.score[1]}</b></div></div>
+  <div class="table"><div class="piles"><div>${back({ a: "gdraw", l: "Deck, tap to draw", cl: dr2 ? "glow" : "" })}<span>Deck</span></div><div>${G.pile.length ? face(g.top(), { a: "gtake", cl: dr2 ? "glow" : "" }) : '<div class="c none"></div>'}<span>Pile</span></div></div></div>
+  ${msgBar2(g)}${pad}<div class="hand gin" style="--n:6">${a.melds.map((m) => `<div class="meld">${m.map(one).join("")}</div>`).join("")}${a.loose.map(one).join("")}</div><div class="info"><b>Leftover points: ${a.pts}</b><span>First to 100</span></div>`;
+  }, klondikeTable2 = function(g) {
+    const b = G.b, d = G.sel ? g.dests(G.sel) : G.hint && G.hint[1] ? [G.hint[1]] : [], from = G.sel || G.hint && G.hint[0];
+    const gl = (x) => d.includes(x) ? "glow" : "", W = G.draw === 3 ? b.waste.slice(-3) : b.waste.slice(-1);
+    const src = (c, s, cl, st) => face(c, { a: "k", v: s, cl, st });
+    return `<div class="info"><b>Moves: ${G.moves}</b><span>${b.stock.length} left in deck</span></div><div class="kl"><div class="kt">${b.f.map((f, i) => `<div data-d="f${i}" class="slot ${gl("f" + i)}" ${G.sel && gl("f" + i) ? `data-a="kd" data-v="f${i}"` : ""}>${f.length ? src(f[f.length - 1], "f" + i, gl("f" + i)) : pip(i)}</div>`).join("")}
+  <div class="waste">${W.map((c, i) => i === W.length - 1 ? src(c, "w", from === "w" ? "up" : "", `style="right:0"`) : face(c, { st: `style="right:${(W.length - 1 - i) * 42}%"` })).join("")}</div>
+  ${b.stock.length ? back({ a: "kturn", l: "Deck, tap to turn a card", cl: from === "s" ? "glow" : "" }) : `<button class="slot again ${from === "s" ? "glow" : ""}" data-a="kturn" data-v="" aria-label="Go through the deck again">↻</button>`}</div>
+  <div class="kb">${b.t.map((t, i) => `<div class="col ${!t.u.length ? "slot " + gl("t" + i) : ""}" data-d="t${i}" ${G.sel && gl("t" + i) ? `data-a="kd" data-v="t${i}"` : ""}>${t.d.map(() => back({ cl: "dn" })).join("")}${t.u.map((c, j) => {
+      const s = `t${i}.${j}`, picked = from && from[0] === "t" && +from[1] === i && j >= +from.slice(3);
+      return src(c, s, (picked ? "up " : "") + (j === t.u.length - 1 ? gl("t" + i) : ""));
+    }).join("")}</div>`).join("")}</div></div>
+  ${msgBar2(g)}<div class="pad two">${g.ready() && !G.run ? btn("finish", "", "Finish for me", "gold wide") : ""}${btn("undo", "", "Undo", "light")}${btn("ask", "", "New game", "light")}</div>`;
+  }, endSheet2 = function(g) {
+    const s = G.sum, over = G.phase === "over", k = Object.keys(games).find((x) => games[x] === g);
+    return `<h2>${s.head}</h2><p>${s.line}</p>${s.rows.length ? `<table>${s.rows.map((r) => `<tr><td>${r[0]}</td>${r[1] === null ? "" : `<td>${r[1] > 0 ? "+" : ""}${r[1]}</td>`}<td><b>${r[2]}</b></td></tr>`).join("")}</table>` : ""}${s.show ? `<p>Rose’s hand:</p><div class="hand mini" style="--n:7">${[...s.show.melds.flat(), ...s.show.loose].map((c) => face(c)).join("")}</div>` : ""}${over ? `<p>${wonLine(k)}</p>` : ""}
+  ${over ? btn("new", "", "Play again", "gold wide") : btn("deal", "", "Next hand", "gold wide")}${btn("home", "", "Back to all games", "light wide")}`;
+  }, render2 = function() {
+    var _a2;
+    const root = document.documentElement;
+    root.classList.toggle("xl", store.set.size === "xl");
+    const app = $("#app"), old = ((_a2 = $(".sheet")) == null ? void 0 : _a2.scrollTop) || 0, was = app.dataset.sheet, ps = scrollY;
+    let h;
+    if (!cur) h = home2();
+    else {
+      const g = games[cur];
+      h = `<main class="play ${cur}"><header class="bar">${btn("home", "", "‹ Games", "light")}<h1${g === klondike ? "" : ' class="side"'}>${g.title}</h1>${g === klondike ? "" : btn("sheet", "log", "Show Log", "light")}${btn("sheet", "menu", "Menu", "light")}</header>${g === klondike ? klondikeTable2(g) : g === gin ? ginTable2(g) : g === eights ? eightsTable2(g) : trickTable2(g)}</main>`;
+    }
+    const end = cur && !sheet && (G.phase === "end" || G.phase === "over"), name = sheet || (end ? "end" : "");
+    if (name) h += `<div class="shade"><section class="sheet" role="dialog" aria-modal="true">${end ? endSheet2(games[cur]) : sheets[sheet]()}</section></div>`;
+    app.innerHTML = h;
+    app.dataset.sheet = name;
+    if (cur && $(".pad")) $("main").classList.add("haspad");
+    if (name) {
+      app.querySelector("main").inert = true;
+      if (was === name) $(".sheet").scrollTop = old;
+    }
+    if (!name && was === "") scrollTo(0, ps);
+    const m = $(".msg p");
+    $("#live").textContent = name ? $(".sheet h2").textContent : m ? m.textContent : "";
+    if (cur === "klondike") fan2();
+  }, fan2 = function() {
+    const kb = $(".kb");
+    if (!kb) return;
+    const H = kb.clientHeight;
+    for (const col of kb.children) {
+      const cs = [...col.querySelectorAll(".c")];
+      if (!cs.length) continue;
+      const w = cs[0].offsetWidth, h = cs[0].offsetHeight, dn = cs.filter((c) => c.classList.contains("dn")).length, up = cs.length - dn;
+      let a = w * 0.2, b = w * 0.56;
+      const need = dn * a + (up - 1) * b + h;
+      if (need > H) {
+        const k = Math.max(0.3, (H - h) / (need - h));
+        a *= k;
+        b *= k;
+      }
+      let y = 0;
+      cs.forEach((c, i) => {
+        c.style.top = y + "px";
+        y += i < dn ? a : b;
+      });
+    }
+  }, loop2 = function() {
+    var _a2;
+    clearTimeout(timer);
+    if (cur) {
+      store.games[cur] = G;
+    }
+    render2();
+    save2();
+    if (!cur || sheet) return;
+    if (waiting()) return;
+    const n = games[cur].auto();
+    if (n) timer = setTimeout(() => {
+      note = "";
+      n.go();
+      loop2();
+    }, n.wait * ((_a2 = window.__pace) != null ? _a2 : PACE[store.set.speed]));
+  }, playMine2 = function(c) {
+    const g = games[cur];
+    if (picking()) {
+      if (G.pass.includes(c)) drop(G.pass, c);
+      else if (G.pass.length < G.need) G.pass.push(c);
+      return;
+    }
+    if (cur === "gin") {
+      if (G.turn || G.phase !== "discard") {
+        note = G.turn ? "" : "First take a card from the deck or the pile.";
+        return;
+      }
+      if (c === G.took) {
+        note = "You just took that card, so you can’t throw it away this turn.";
+        return;
+      }
+      G.sel = G.sel === c ? null : c;
+      return;
+    }
+    if (G.phase !== "play" || G.turn || G.done) return;
+    if (!g.legal(0).includes(c)) {
+      G.sel = null;
+      note = cur === "eights" ? `That doesn’t fit. Match ${SUIT[G.suit]} or a ${LONG[R(g.top())] || R(g.top())}.` : G.trick.length && suit(c, G) !== suit(G.trick[0].c, G) && g.legal(0).some((x) => suit(x, G) === suit(G.trick[0].c, G)) ? `You need to follow with ${SUIT[suit(G.trick[0].c, G)]}.` : "You can’t play that one yet. Choose a lit card.";
+      return;
+    }
+    if (store.set.taps === 2 && G.sel !== c) {
+      G.sel = c;
+      return;
+    }
+    if (cur === "eights") {
+      if (R(c) === 8 && G.h[0].length > 1) {
+        G.sel = c;
+        sheet = "suit";
+      } else g.put(0, c);
+    } else {
+      G.shout = false;
+      lay2(0, c);
+    }
+  };
+  var save = save2, pow = pow2, follow = follow2, lay = lay2, isBoss = isBoss2, partnerBot = partnerBot2, cardHint = cardHint2, melds = melds2, arrange = arrange2, home = home2, handHTML = handHTML2, trickTable = trickTable2, msgBar = msgBar2, eightsTable = eightsTable2, ginTable = ginTable2, klondikeTable = klondikeTable2, endSheet = endSheet2, render = render2, fan = fan2, loop = loop2, playMine = playMine2;
+  const SUIT = ["spades", "hearts", "clubs", "diamonds"];
+  const RANK = { 1: "A", 11: "J", 12: "Q", 13: "K", 14: "A" };
+  const LONG = { 1: "ace", 11: "jack", 12: "queen", 13: "king", 14: "ace" };
+  const S = (c) => c >> 4 & 3, R = (c) => c & 15, mk = (s, r, k = 0) => k * 64 + s * 16 + r;
+  const rk = (c) => RANK[R(c)] || R(c);
+  const say = (c) => (LONG[R(c)] || R(c)) + " of " + SUIT[S(c)];
+  const pip = (s) => `<svg class="pip s${s}" viewBox="0 0 24 24" aria-hidden="true"><use href="#s${s}"/></svg>`;
+  const shuffle = (a) => {
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  const deck = (lo, hi, copies = 1) => {
+    const d = [];
+    for (let k = 0; k < copies; k++) for (let s = 0; s < 4; s++) for (let r = lo; r <= hi; r++) d.push(mk(s, r, k));
+    return d;
+  };
+  const drop = (a, c) => {
+    a.splice(a.indexOf(c), 1);
+    return c;
+  };
+  const sum = (a) => a.reduce((x, y) => x + y, 0);
+  const NAME = ["You", "Walter", "Rose", "June"];
+  const NUM = (n) => ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][n] || n;
+  const KEY = "card-table-1";
+  const DEF = {
+    size: "large",
+    taps: 2,
+    speed: "normal",
+    trick: "auto",
+    cMin: 2,
+    cNT: "same",
+    cCalls: "all",
+    cStick: false,
+    cEnd: "hands",
+    kDraw: 1,
+    hTo: 100,
+    sTo: 250
+  };
+  let store = { set: __spreadValues({}, DEF), games: {}, stats: {} };
+  try {
+    const raw = window.__saved || localStorage.getItem(KEY);
+    if (raw) {
+      const o = JSON.parse(raw);
+      store = { set: __spreadValues(__spreadValues({}, DEF), o.set), games: o.games || {}, stats: o.stats || {} };
+      if (((_a = store.games.euchre) == null ? void 0 : _a.v) !== 2) delete store.games.euchre;
+    }
+  } catch (e) {
   }
-}
-
-/* ---------- turns and taps ---------- */
-const PACE = { slow: 2700, normal: 1800, fast: 900 };
-const waiting = () => !!G && G.done && G.phase === 'play' && store.set.trick === 'tap' && window.__pace == null;
-function loop() {
-  clearTimeout(timer); if (cur) { store.games[cur] = G; }
-  render(); save(); if (!cur || sheet) return;
-  if (waiting()) return;
-  const n = games[cur].auto(); if (n) timer = setTimeout(() => { note = ''; n.go(); loop(); }, n.wait * (window.__pace ?? PACE[store.set.speed]));
-}
-function playMine(c) {
-  const g = games[cur];
-  if (picking()) { if (G.pass.includes(c)) drop(G.pass, c); else if (G.pass.length < G.need) G.pass.push(c); return; }
-  if (cur === 'gin') { if (G.turn || G.phase !== 'discard') { note = G.turn ? '' : 'First take a card from the deck or the pile.'; return; } if (c === G.took) { note = 'You just took that card, so you can’t throw it away this turn.'; return; } G.sel = G.sel === c ? null : c; return; }
-  if (G.phase !== 'play' || G.turn || G.done) return;
-  if (!g.legal(0).includes(c)) { G.sel = null; note = cur === 'eights' ? `That doesn’t fit. Match ${SUIT[G.suit]} or a ${LONG[R(g.top())] || R(g.top())}.` : G.trick.length && suit(c, G) !== suit(G.trick[0].c, G) && g.legal(0).some(x => suit(x, G) === suit(G.trick[0].c, G)) ? `You need to follow with ${SUIT[suit(G.trick[0].c, G)]}.` : 'You can’t play that one yet. Choose a lit card.'; return; }
-  if (store.set.taps === 2 && G.sel !== c) { G.sel = c; return; }
-  if (cur === 'eights') { if (R(c) === 8 && G.h[0].length > 1) { G.sel = c; sheet = 'suit'; } else g.put(0, c); } else { G.shout = false; lay(0, c); }
-}
-const A = {
-  open(v) { cur = v; G = store.games[v]; if (!G || G.phase === 'over') games[v].start(); },
-  home() { cur = null; sheet = null; }, sheet(v) { sheet = v; }, close() { sheet = null; },
-  ask() { if (cur === 'klondike' && !G.moves) games[cur].start(); else sheet = 'ask'; },
-  new() { sheet = null; games[cur].start(); }, deal() { games[cur].deal(); },
-  set(v) { const [k, x] = JSON.parse(v); store.set[k] = x; },
-  bid(v) { if (G.phase === 'bid' && !G.turn) spades.call(0, +v); },
-  number(v) { G.pick = +v; }, unpick() { G.pick = null; }, bidin(v) { if (G.phase === 'bid' && !G.turn && G.pick) euchre.say(0, { n: G.pick, t: +v }); },
-  call(v) { if (G.phase === 'bid' && !G.turn) euchre.say(0, v === '' ? null : { call: +v }); },
-  trump(v) { if (G.phase === 'trump' && !G.turn) euchre.name(+v); },
-  swap() { if (cur === 'hearts') hearts.swap(); else if (G.pass.length === G.need) euchre[G.phase](0, [...G.pass]); }, card(v) { playMine(+v); }, next() { if (waiting()) trickAuto(games[cur]).go(); }, hint() { note = games[cur].hint(); },
-  take() { if (G.turn || G.phase !== 'play') return; if (G.drew) note = 'You already drew a card this turn.'; else if (eights.legal(0).length) note = 'You have a card that fits. The lit cards can be played.'; else eights.take(0); },
-  keep() { if (!G.turn && G.drew) { log('You kept it and ended your turn'); G.said = ''; G.drew = false; G.sel = null; G.idle = 0; G.turn = 1; } },
-  wild(v) { sheet = null; eights.put(0, G.sel, +v); },
-  gdraw() { if (!G.turn && G.phase === 'draw') gin.draw(0, false); }, gtake() { if (!G.turn && G.phase === 'draw') gin.draw(0, true); },
-  toss() { gin.toss(0, G.sel); }, knock() { gin.toss(0, G.sel, true); },
-  kturn() { if (!G.run) klondike.turnCard(); }, undo() { klondike.undo(); }, finish() { klondike.snap(); G.run = true; G.sel = null; },
-  k(v) { if (!G.run) klondike.tap(v); }, kd(v) { if (G.sel) klondike.move(G.sel, v); }
-};
-let dragged = false;
-document.addEventListener('click', e => {
-  if (dragged) { dragged = false; return; }
-  let el = e.target.closest('[data-a]'); if (!el) return;
-  const spot = G && cur === 'klondike' && G.sel && el.closest('[data-a="kd"]'); if (spot) el = spot; // a glowing pile wins over the card on it
-  note = ''; A[el.dataset.a](el.dataset.v); loop();
-});
-let dr = null;
-document.addEventListener('pointerdown', e => { dragged = false; const el = e.target.closest('[data-a="k"]'); if (cur !== 'klondike' || !el || G.run) return; dr = { src: el.dataset.v, x: e.clientX, y: e.clientY, el }; });
-document.addEventListener('pointermove', e => {
-  if (!dr) return; const dx = e.clientX - dr.x, dy = e.clientY - dr.y;
-  if (!dr.on) { if (Math.hypot(dx, dy) < 10) return; dr.on = true; dr.els = [dr.el]; if (dr.src[0] === 't') for (let n = dr.el.nextElementSibling; n; n = n.nextElementSibling) dr.els.push(n); dr.els.forEach(x => x.classList.add('drag')); }
-  dr.els.forEach(x => { x.style.transform = `translate(${dx}px,${dy}px)`; });
-});
-const dropIt = e => {
-  if (!dr) return; const d = dr; dr = null; if (!d.on) return; dragged = true; setTimeout(() => { dragged = false; }, 60);
-  const r = d.el.getBoundingClientRect(), hit = [...document.querySelectorAll('[data-d]')].map(x => { const q = x.getBoundingClientRect(), last = x.lastElementChild?.classList.contains('c') ? x.lastElementChild.getBoundingClientRect() : q; return [Math.min(r.right, q.right) - Math.max(r.left, q.left), x.dataset.d, q, last]; });
-  const ok = klondike.dests(d.src), c = klondike.cards(d.src)[0]; note = '';
-  const gap = x => x[1][0] === 't' && R(c) === 13 && !G.b.t[+x[1][1]].u.length && ok.some(o => o[0] === 't');
-  const t = e.type === 'pointerup' && hit.filter(x => x[0] > 6 && (ok.includes(x[1]) || gap(x)) && (x[1][0] === 'f' ? r.top < x[2].bottom : r.bottom > x[2].top + 10)).sort((a, b) => b[0] - a[0])[0];
-  if (t) klondike.move(d.src, t[1]); loop();
-};
-document.addEventListener('pointerup', dropIt); document.addEventListener('pointercancel', dropIt);
-addEventListener('resize', () => { if (cur === 'klondike') fan(); });
-window.cardTable = { games, get G() { return G; }, set G(x) { G = x; }, store, open: v => { A.open(v); loop(); }, lay, arrange, loop, setSheet: s => { sheet = s; } };
-loop();
+  const stat = (g, won) => {
+    var _a2;
+    const t = (_a2 = store.stats)[g] || (_a2[g] = { w: 0, n: 0 });
+    t.n++;
+    if (won) t.w++;
+  };
+  const wonLine = (g) => {
+    const t = store.stats[g];
+    return t ? `Games won: ${t.w} of ${t.n}` : "";
+  };
+  let cur = null, G = null, sheet = null, note = "", timer = 0;
+  const group = (t) => {
+    (G.log || (G.log = [])).push([t, []]);
+    if (G.log.length > 150) G.log.shift();
+  };
+  const log = (t) => {
+    var _a2;
+    if (!((_a2 = G.log) == null ? void 0 : _a2.length)) group("This hand");
+    G.log[G.log.length - 1][1].push(t);
+  };
+  const lc = (cs) => cs.map((c) => `[${c}]`).join(" and ");
+  const signed = (n) => (n > 0 ? "+" : "") + n;
+  const logSum = () => {
+    log(`${G.sum.head}.`.replace(/([!?.])\.$/, "$1"));
+    for (const x of G.sum.rows) log(x[1] === null ? `${x[0]}: ${x[2]} won` : `${x[0]}: ${signed(x[1])}, now ${x[2]}`);
+  };
+  const suit = (c, G2) => G2.bow && G2.trump < 4 && R(c) === 11 && S(c) === (G2.trump + 2) % 4 ? G2.trump : S(c);
+  const val = (c, G2) => pow2(c, suit(c, G2), G2);
+  const best = (G2) => {
+    const led = suit(G2.trick[0].c, G2);
+    let w = G2.trick[0];
+    for (const t of G2.trick) if (pow2(t.c, led, G2) > pow2(w.c, led, G2)) w = t;
+    return w;
+  };
+  const nextP = (p, G2) => {
+    do
+      p = (p + 1) % 4;
+    while (p === G2.out);
+    return p;
+  };
+  const size = (G2) => G2.out == null ? 4 : 3;
+  const order = (h, G2) => h.sort((a, b) => {
+    const g = (c) => {
+      const s = suit(c, G2);
+      return s === G2.trump ? -1 : s;
+    };
+    return g(a) - g(b) || val(b, G2) - val(a, G2) || a - b;
+  });
+  const trickAuto = (g) => {
+    if (G.phase !== "play") return null;
+    if (G.done) return { wait: 1.9, go() {
+      const w = best(G);
+      G.tricks[w.p]++;
+      log(`<b>${NAME[w.p]} took the trick</b>`);
+      if (g.took) g.took(w.p, G.trick.map((t) => t.c));
+      G.turn = w.p;
+      G.trick = [];
+      G.done = false;
+      if (!G.h[w.p].length) {
+        g.score();
+        group(`Hand ${G.hand || G.round || 1}, result`);
+        logSum();
+      }
+    } };
+    if (G.turn) return { wait: 1, go() {
+      lay2(G.turn, g.bot(G.turn));
+    } };
+    return null;
+  };
+  const deal = (d, n) => [0, 1, 2, 3].map((i) => d.slice(i * n, i * n + n));
+  const ONE = ["a spade", "a heart", "a club", "a diamond"];
+  const playMsg = (g) => {
+    if (G.done) {
+      const w = best(G).p, more = G.h[w].length;
+      return w ? `${NAME[w]} takes the trick${more ? " and leads next" : ""}.` : `You take the trick!${more ? " You lead next." : ""}`;
+    }
+    const led = G.trick.length ? suit(G.trick[0].c, G) : null, who = led === null ? "" : `${NAME[G.trick[0].p]} led ${SUIT[led]}. `;
+    if (G.turn) return led === null ? `${NAME[G.turn]} leads this trick…` : `${who}${NAME[G.turn]} is playing…`;
+    if (G.sel != null) return `Tap the ${say(G.sel)} again to play it.`;
+    if (led === null) return "You lead this trick. Play any lit card.";
+    return who + (suit(g.legal(0)[0], G) === led ? `Play ${ONE[led]}.` : "You have none, so play any lit card.");
+  };
+  const TR = ["Spades", "Hearts", "Clubs", "Diamonds", "No trump"];
+  const CALL = [["Call for 2", 2, 12], ["Call for 1", 1, 18], ["Moon", 0, 24]];
+  const level = (b) => !b ? 0 : b.call != null ? 9 + b.call : b.n;
+  const bidName = (b) => b.call != null ? CALL[b.call][0].toLowerCase() : `${b.n} ${TR[b.t].toLowerCase()}`;
+  const did = (b) => `${b.p ? NAME[b.p] : "You"} ${b.call == null ? "bid " + bidName(b) : b.call === 2 ? "bid a moon" : "called for " + CALL[b.call][1]}`;
+  const euchre = {
+    title: "Bid Euchre",
+    cols: 8,
+    start() {
+      const s = store.set, o = { min: s.cMin, nt: s.cNT, calls: s.cCalls, stick: s.cStick, end: s.cEnd };
+      G = { v: 2, o, score: [0, 0], hand: 0, dealer: Math.floor(Math.random() * 4) };
+      this.deal();
+    },
+    deal() {
+      const all = deck(11, 14, 2);
+      Object.assign(G, {
+        all,
+        h: deal(shuffle([...all]), 8),
+        trick: [],
+        played: [],
+        tricks: [0, 0, 0, 0],
+        trump: 9,
+        bow: true,
+        out: null,
+        done: false,
+        bid: null,
+        calls: ["", "", "", ""],
+        asked: 0,
+        phase: "bid",
+        sel: null,
+        pick: null,
+        pass: [],
+        need: 0,
+        gift: [],
+        shout: false
+      });
+      G.dealer = (G.dealer + 1) % 4;
+      G.turn = (G.dealer + 1) % 4;
+      G.hand++;
+      order(G.h[0], G);
+      group(`Hand ${G.hand}, bidding`);
+      log(`${NAME[G.dealer]} dealt`);
+    },
+    worth(h, t) {
+      const g = { bow: true, trump: t }, n = (r) => h.filter((c) => R(c) === r).length;
+      if (t === 4) return n(14) * 0.95 + n(13) * 0.3;
+      const tr = h.filter((c) => suit(c, g) === t);
+      let e = Math.max(0, tr.length - 3) * 0.45;
+      for (const c of tr) e += R(c) === 11 ? S(c) === t ? 1 : 0.8 : { 14: 0.55, 13: 0.35, 12: 0.25 }[R(c)];
+      for (const c of h) if (suit(c, g) !== t) e += R(c) === 14 ? 0.5 : R(c) === 13 ? 0.1 : 0;
+      return e;
+    },
+    suits: () => G.o.nt === "off" ? [0, 1, 2, 3] : [0, 1, 2, 3, 4],
+    best(p) {
+      return this.suits().map((t) => [this.worth(G.h[p], t) - (t === 4 ? 0.4 : 0), t]).sort((a, b) => b[0] - a[0])[0];
+    },
+    low: (t) => Math.max(level(G.bid) + 1, t === 4 && G.o.nt === "plus" ? G.o.min + 1 : G.o.min),
+    // lowest number allowed in suit t
+    allowed(p) {
+      const list = G.o.calls === "off" ? [] : G.o.calls === "moon" ? [2] : [0, 1, 2], now = level(G.bid);
+      return list.filter((i) => 9 + i > now || p === G.dealer && 9 + i === now);
+    },
+    must: (p) => G.o.stick && p === G.dealer && !G.bid,
+    botBid(p) {
+      const [e, t] = this.best(p), mate = G.bid && G.bid.p === (p + 2) % 4, C = this.allowed(p);
+      if (!(mate && G.bid.call != null)) {
+        for (const [i, need] of [[2, 7.1], [1, 6.5], [0, 5.9]]) if (e >= need && C.includes(i)) return { call: i };
+      }
+      const n = Math.min(8, Math.floor(e + 1.9)), lo = this.low(t);
+      if (lo <= 8 && n >= lo + (mate ? 1 : 0)) return { n: mate ? lo : Math.min(n, lo + 1), t };
+      return this.must(p) ? { n: lo, t } : null;
+    },
+    say(p, b) {
+      G.asked++;
+      G.pick = null;
+      G.calls[p] = b ? b.call != null ? CALL[b.call][0] : b.n + " " + (b.t < 4 ? pip(b.t) : "no trump") : "Pass";
+      if (b) G.bid = __spreadValues({ p }, b);
+      log(!b ? `${NAME[p]} passed` : b.call != null ? did(G.bid) : `${NAME[p]} bid ${b.n} ${b.t < 4 ? `{${b.t}} ${SUIT[b.t]}` : "no trump"}`);
+      G.turn = (p + 1) % 4;
+      if (G.asked < 4) return;
+      if (!G.bid) {
+        G.phase = "redeal";
+        log("Everyone passed, so the cards were dealt again");
+        return;
+      }
+      log(`<b>${NAME[G.bid.p]} won the bid</b>`);
+      G.turn = G.bid.p;
+      if (G.bid.call != null) G.phase = "trump";
+      else this.name(G.bid.t);
+    },
+    name(t) {
+      G.trump = t < 4 ? t : 9;
+      G.kind = t;
+      G.bid.t = t;
+      order(G.h[0], G);
+      G.pass = [];
+      if (G.bid.call == null) return this.go();
+      log(`${NAME[G.bid.p]} chose ${t < 4 ? `{${t}} ${SUIT[t]}` : "no trump"}`);
+      G.out = (G.bid.p + 2) % 4;
+      G.need = CALL[G.bid.call][1];
+      if (G.need) G.phase = "toss";
+      else this.go();
+    },
+    go() {
+      G.phase = "play";
+      G.turn = G.bid.p;
+      G.shout = true;
+      G.need = 0;
+      G.pass = [];
+    },
+    low2(p) {
+      return [...G.h[p]].sort((a, b) => val(a, G) - val(b, G)).slice(0, G.need);
+    },
+    high2(p) {
+      return [...G.h[p]].sort((a, b) => val(b, G) - val(a, G)).slice(0, G.need);
+    },
+    toss(p, cs) {
+      log(p ? `${NAME[p]} discarded ${tc(cs.length)}` : `You discarded ${lc(cs)}`);
+      cs.forEach((c) => drop(G.h[p], c));
+      G.pass = [];
+      G.phase = "give";
+      G.turn = G.out;
+    },
+    give(p, cs) {
+      const b = G.bid.p;
+      log(b && p ? `${NAME[p]} gave ${NAME[b]} ${tc(cs.length)}` : `${NAME[p]} gave ${b ? NAME[b] : "you"} ${lc(cs)}`);
+      cs.forEach((c) => {
+        drop(G.h[p], c);
+        G.h[b].push(c);
+      });
+      G.gift = b ? [] : [...cs];
+      order(G.h[0], G);
+      this.go();
+    },
+    legal: (p) => follow2(G.h[p], G),
+    bot(p) {
+      const L = this.legal(p);
+      if (G.out != null && p === G.bid.p && !G.trick.length) {
+        const tr = L.filter((c) => suit(c, G) === G.trump).sort((a, b) => val(b, G) - val(a, G)), seen = /* @__PURE__ */ new Set([...G.played, ...G.h[p]]);
+        if (tr.length && G.all.some((c) => !seen.has(c) && suit(c, G) === G.trump)) return tr[0];
+        return [...L].sort((a, b) => isBoss2(b, G, G.h[p]) - isBoss2(a, G, G.h[p]) || val(b, G) - val(a, G))[0];
+      }
+      return partnerBot2(p, G, L);
+    },
+    auto() {
+      const p = G.turn;
+      if (G.phase === "redeal") return { wait: 1.8, go: () => {
+        G.hand--;
+        this.deal();
+      } };
+      if (G.phase === "bid" && p) return { wait: 1.2, go: () => this.say(p, this.botBid(p)) };
+      if (G.phase === "trump" && p) return { wait: 1.4, go: () => this.name(this.best(p)[1]) };
+      if (G.phase === "toss" && p) return { wait: 1.4, go: () => this.toss(p, this.low2(p)) };
+      if (G.phase === "give" && p) return { wait: 1.4, go: () => this.give(p, this.high2(p)) };
+      if (G.shout && p) return { wait: 2, go: () => {
+        G.shout = false;
+      } };
+      return trickAuto(this);
+    },
+    score() {
+      const t = [G.tricks[0] + G.tricks[2], G.tricks[1] + G.tricks[3]], b = G.bid, side = b.p % 2, call = b.call != null, goal = call ? 8 : b.n, made = t[side] >= goal;
+      const d = [...t];
+      if (call) d[side] = made ? CALL[b.call][2] : -CALL[b.call][2];
+      else if (!made) d[side] = -b.n;
+      G.score = [G.score[0] + d[0], G.score[1] + d[1]];
+      G.sum = {
+        head: side === 0 ? made ? "You made your bid!" : "Your bid fell short" : made ? "They made their bid" : "You stopped their bid!",
+        line: `${did(b)}${call ? " in " + TR[b.t].toLowerCase() : ""}. ${side ? "They" : "Your side"} took ${t[side]} of 8 tricks.`,
+        rows: [["You and Rose", d[0], G.score[0]], ["Walter and June", d[1], G.score[1]]]
+      };
+      G.phase = "end";
+      const [x, y] = G.score, over = G.o.end === "hands" ? G.hand >= 8 : Math.max(x, y) >= 52;
+      if (over) {
+        G.win = G.o.end === "hands" ? x === y ? 2 : x > y ? 0 : 1 : G.score[side] >= 52 ? side : 1 - side;
+        G.phase = "over";
+        stat("euchre", G.win === 0);
+        G.sum.head = ["You and Rose win the game!", "Walter and June win the game", "The game is a tie!"][G.win];
+      }
+    },
+    info() {
+      const right = G.o.end === "hands" ? `Hand ${G.hand} of 8` : "First to 52";
+      if (G.kind != null && !["bid", "trump", "redeal"].includes(G.phase)) return `<b>Trump: ${G.kind < 4 ? pip(G.kind) + TR[G.kind] : "none"}</b><span>${G.bid.call != null ? did(G.bid) : NAME[G.bid.p] + " bid " + G.bid.n}</span>`;
+      return `<b>${G.bid ? `High bid: ${bidName(G.bid)}` : "No bids yet"}</b><span>${right}</span>`;
+    },
+    tag: (p) => ["bid", "trump", "redeal"].includes(G.phase) ? G.calls[p] || (p === G.dealer ? "Dealer" : "…") : p === G.out && G.phase === "play" ? "Sitting out" : tk(G.tricks[p]),
+    scores: () => [["You and Rose", G.score[0]], ["Walter and June", G.score[1]]],
+    msg() {
+      const p = G.turn, who = NAME[p], n = G.need - G.pass.length, cards = `${NUM(n)} ${G.pass.length ? "more " : ""}card${n > 1 ? "s" : ""}`;
+      if (G.phase === "redeal") return "Everyone passed. Dealing again…";
+      if (G.phase === "bid") {
+        if (p) return `${who} is thinking…`;
+        if (G.pick) return `Bid ${G.pick} in which suit?`;
+        if (this.must(0)) return "Everyone passed. As dealer, you must bid.";
+        if (level(G.bid) >= 8 && !this.allowed(0).length) return `${did(G.bid)}. You can’t go higher.`;
+        return level(G.bid) > 8 && G.dealer === 0 ? "You are the dealer, so you may match that call." : "How many tricks will your side take?";
+      }
+      if (G.phase === "trump") return p ? `${did(G.bid)} and is choosing trump…` : "You won the bid! Choose trump.";
+      if (G.phase === "toss") return p ? `${who} chose ${TR[G.kind].toLowerCase()} and is discarding…` : n ? `Discard ${cards}.` : "Ready to discard.";
+      if (G.phase === "give") return p ? `${who} is choosing ${G.need > 1 ? "cards" : "a card"} to give…` : n ? `Rose chose ${TR[G.kind].toLowerCase()}. Give her your best ${cards}.` : "Ready to give these to Rose.";
+      if (G.shout && p) return `${did(G.bid)}${G.bid.call != null ? " in " + TR[G.kind].toLowerCase() : ""}. ${who} leads.`;
+      if (G.out === 0 && G.phase === "play" && !G.done) return "Rose is playing alone. Sit back and watch.";
+      if (!p && !G.played.length && G.gift.length && G.sel == null) return chips(`Rose gave you ${lc(G.gift)}. You lead.`);
+      return playMsg(this);
+    },
+    panel() {
+      if (G.turn) return "";
+      const back1 = btn("unpick", "", "Go back", "wide");
+      if (G.phase === "bid" && G.pick) return `<div class="pad two">${this.suits().filter((t) => this.low(t) <= G.pick).map((t) => btn("bidin", t, (t < 4 ? pip(t) : "") + TR[t], t < 4 ? "light" : "light wide")).join("")}${back1}</div>`;
+      if (G.phase === "bid") {
+        let b = "";
+        for (let n = this.low(0); n <= 8; n++) b += btn("number", n, n, "num");
+        const c = this.allowed(0).map((i) => btn("call", i, CALL[i][0])).join("");
+        return `${b ? `<div class="pad nums">${b}</div>` : ""}${c ? `<div class="pad calls">${c}</div>` : ""}${this.must(0) ? "" : `<div class="pad">${btn("call", "", "Pass", "light")}</div>`}`;
+      }
+      if (G.phase === "trump") return `<div class="pad two">${this.suits().map((t) => btn("trump", t, (t < 4 ? pip(t) : "") + TR[t], t < 4 ? "light" : "light wide")).join("")}</div>`;
+      if ((G.phase === "toss" || G.phase === "give") && G.pass.length === G.need) return `<div class="pad">${btn("swap", "", G.phase === "toss" ? "Discard" : "Give to Rose", "gold wide")}</div>`;
+      return "";
+    },
+    hint() {
+      if (G.phase === "bid") {
+        const b = this.botBid(0);
+        G.pick = null;
+        return b ? `I would ${b.call == null ? "bid " + bidName(b) : b.call === 2 ? "bid a moon" : "call for " + CALL[b.call][1]}.` : "I would pass.";
+      }
+      if (G.phase === "trump") return `I would choose ${TR[this.best(0)[1]].toLowerCase()}.`;
+      if (G.phase === "toss") {
+        G.pass = this.low2(0);
+        return "I would discard what is marked.";
+      }
+      if (G.phase === "give") {
+        G.pass = this.high2(0);
+        return "I would give what is marked.";
+      }
+      return cardHint2(this);
+    },
+    rules() {
+      const s = store.set;
+      return [
+        "You and Rose are partners against Walter and June. These are the rules commonly played in Ontario.",
+        "<b>The cards.</b> Two decks, using only jacks, queens, kings and aces. That makes 32 cards, so everyone gets 8.",
+        `<b>Bidding.</b> Starting left of the dealer, each player bids once or passes. Say how many tricks your side will take and in which suit${s.cNT === "off" ? "" : ", or no trump"}. Each bid must be a higher number than the last. The lowest bid is ${s.cMin}${s.cNT === "plus" ? `, or ${s.cMin + 1} in no trump` : ""}. ${s.cStick ? "If everyone else passes, the dealer must bid." : "If everyone passes, the cards are dealt again."}`,
+        "<b>Trump.</b> The jack of trump (right bower) is the best card. The other jack of the same colour (left bower) is next and counts as trump. Then ace, king, queen.",
+        "<b>Other suits</b> go ace, king, queen, jack. In no trump, every suit goes that way.",
+        "<b>Play.</b> The highest bidder leads. Follow suit if you can. If two of the same card are played, the first one wins.",
+        "<b>Score.</b> Each side gets one point for each trick it takes. If the bidders fall short, they lose the number they bid instead.",
+        s.cCalls === "off" ? "" : `<b>Playing alone.</b> You must take all 8 tricks while your partner sits out.${s.cCalls === "all" ? " <b>Call for 2:</b> trade two cards with your partner, worth 12. <b>Call for 1:</b> trade one card, worth 18." : ""} <b>Moon:</b> play the cards you were dealt, worth 24. If you miss, you lose that many. The dealer may take the bid by matching another player’s call.`,
+        s.cEnd === "hands" ? "<b>The game</b> is 8 hands, so everyone deals twice. The higher score wins." : "<b>The game</b> goes to 52. If both sides get there on the same hand, the bidders win.",
+        "You can match your own house rules in Settings."
+      ];
+    }
+  };
+  const tc = (n) => n === 1 ? "a card" : `${NUM(n)} cards`;
+  const tk = (n) => n === 1 ? "1 trick" : n + " tricks";
+  const spades = {
+    title: "Spades",
+    cols: 7,
+    start() {
+      G = { o: { to: store.set.sTo }, score: [0, 0], bags: [0, 0], dealer: Math.floor(Math.random() * 4) };
+      this.deal();
+    },
+    deal() {
+      const all = deck(2, 14);
+      Object.assign(G, { all, h: deal(shuffle([...all]), 13), trick: [], played: [], tricks: [0, 0, 0, 0], trump: 0, bids: [null, null, null, null], out: null, done: false, phase: "bid", sel: null });
+      G.dealer = (G.dealer + 1) % 4;
+      G.turn = (G.dealer + 1) % 4;
+      order(G.h[0], G);
+      G.hand = (G.hand || 0) + 1;
+      group(`Hand ${G.hand}, bidding`);
+      log(`${NAME[G.dealer]} dealt`);
+    },
+    botBid(p) {
+      const h = G.h[p];
+      let e = 0;
+      for (let s = 0; s < 4; s++) {
+        const r = h.filter((c) => S(c) === s).map(R), n = r.length;
+        if (s) {
+          if (r.includes(14)) e += 0.95;
+          if (r.includes(13) && n > 1) e += 0.65;
+          if (r.includes(12) && n > 2 && n < 6) e += 0.25;
+        } else {
+          const hi = r.filter((x) => x > 11).length;
+          e += hi * 0.9 + Math.max(0, n - 3) * 0.7;
+          if (hi > n - 3 && r.includes(11) && n > 2) e += 0.3;
+        }
+      }
+      return Math.max(1, Math.min(13, Math.round(e)));
+    },
+    call(p, b) {
+      G.bids[p] = b;
+      log(`${NAME[p]} bid ${b || "nil"}`);
+      G.turn = (p + 1) % 4;
+      if (G.bids.every((x) => x !== null)) {
+        G.phase = "play";
+        G.turn = (G.dealer + 1) % 4;
+      }
+    },
+    legal(p) {
+      const h = G.h[p];
+      if (G.trick.length) return follow2(h, G);
+      const o = h.filter((c) => S(c));
+      return G.played.some((c) => S(c) === 0) || !o.length ? h : o;
+    },
+    bot(p) {
+      return partnerBot2(p, G, this.legal(p));
+    },
+    auto() {
+      return G.phase === "bid" && G.turn ? { wait: 1, go: () => this.call(G.turn, this.botBid(G.turn)) } : trickAuto(this);
+    },
+    score() {
+      const rows = [0, 1].map((s) => {
+        const ps = [s, s + 2];
+        let d = 0;
+        for (const p of ps) if (G.bids[p] === 0) d += G.tricks[p] ? -100 : 100;
+        const bid = sum(ps.map((p) => G.bids[p])), got = sum(ps.map((p) => G.tricks[p]));
+        if (bid) {
+          if (got >= bid) {
+            d += bid * 10 + got - bid;
+            G.bags[s] += got - bid;
+          } else d -= bid * 10;
+        } else {
+          d += got;
+          G.bags[s] += got;
+        }
+        if (G.bags[s] >= 10) {
+          d -= 100;
+          G.bags[s] -= 10;
+        }
+        G.score[s] += d;
+        return [s ? "Walter and June" : "You and Rose", d, G.score[s], `bid ${bid}, took ${got}`];
+      });
+      const b = G.bids[0] + G.bids[2], t = G.tricks[0] + G.tricks[2];
+      G.sum = { head: t >= b ? "You made your bid!" : "Your bid fell short", line: rows.map((r) => `${r[0]}: ${r[3]}.`).join("<br>"), rows };
+      G.phase = "end";
+      if (G.score.some((x) => x >= G.o.to) && G.score[0] !== G.score[1]) {
+        G.win = G.score[0] > G.score[1] ? 0 : 1;
+        G.phase = "over";
+        stat("spades", !G.win);
+        G.sum.head = G.win ? "Walter and June win the game" : "You and Rose win the game!";
+      }
+    },
+    info() {
+      const s = (q) => G.phase === "bid" ? "" : `${G.tricks[q] + G.tricks[q + 2]} of ${G.bids[q] + G.bids[q + 2]}`;
+      return G.phase === "bid" ? `<b>${pip(0)}Spades are trump</b><span>Playing to ${G.o.to}</span>` : `<b>Your side: ${s(0)} tricks</b><span>Them: ${s(1)}</span>`;
+    },
+    tag: (p) => G.bids[p] === null ? p === G.dealer ? "Dealer" : "…" : G.phase === "bid" ? "Bid " + (G.bids[p] || "nil") : `${G.tricks[p]} of ${G.bids[p] || "nil"}`,
+    scores: () => [["You and Rose", G.score[0]], ["Walter and June", G.score[1]]],
+    msg() {
+      return G.phase === "bid" ? G.turn ? `${NAME[G.turn]} is thinking…` : `How many tricks will you take?${G.bids[2] !== null ? ` Rose bid ${G.bids[2] || "nil"}.` : ""}` : playMsg(this);
+    },
+    panel() {
+      if (G.phase !== "bid" || G.turn) return "";
+      let b = btn("bid", 0, "Nil", "num");
+      for (let i = 1; i < 14; i++) b += btn("bid", i, i, "num");
+      return `<div class="pad seven">${b}</div>`;
+    },
+    hint() {
+      return G.phase === "bid" ? `I would bid ${this.botBid(0)}.` : cardHint2(this);
+    },
+    rules: () => [
+      "You and Rose are partners against Walter and June. Everyone gets 13 cards, and spades are always trump.",
+      "<b>Bidding.</b> Say how many tricks you think you will take yourself. Your bid and Rose’s are added together.",
+      "<b>Play.</b> Follow the suit that was led if you can. If you can’t, you may play a spade to win the trick. You can’t lead a spade until one has been played.",
+      "<b>Score.</b> Making your bid earns 10 points for each trick bid, plus 1 for each extra trick. Missing it costs 10 for each trick bid. Every 10 extra tricks costs 100.",
+      "<b>Nil.</b> A bid of nil means you will take no tricks at all. It earns 100, or costs 100 if you take one.",
+      `First side to ${store.set.sTo} wins.`
+    ]
+  };
+  const pts = (c) => S(c) === 1 ? 1 : c === mk(0, 12) ? 13 : 0;
+  const hearts = {
+    title: "Hearts",
+    cols: 7,
+    start() {
+      G = { o: { to: store.set.hTo }, score: [0, 0, 0, 0], round: 0 };
+      this.deal();
+    },
+    deal() {
+      const all = deck(2, 14);
+      Object.assign(G, { all, h: deal(shuffle([...all]), 13), trick: [], played: [], tricks: [0, 0, 0, 0], got: [0, 0, 0, 0], trump: 9, out: null, done: false, sel: null, pass: [], dir: [1, 3, 2, 0][G.round % 4] });
+      G.round++;
+      order(G.h[0], G);
+      if (G.dir) G.phase = "pass", G.need = 3;
+      else this.go();
+    },
+    go() {
+      G.phase = "play";
+      G.turn = G.h.findIndex((h) => h.includes(mk(2, 2)));
+      G.sel = null;
+    },
+    botPass(p) {
+      const h = G.h[p], low = h.filter((c) => S(c) === 0 && R(c) < 12).length;
+      const w = (c) => S(c) === 0 ? R(c) > 11 ? low >= 4 ? 5 : R(c) === 12 ? 40 : 30 : 0 : R(c) + (S(c) === 1 ? 2 : 0) + (h.filter((x) => S(x) === S(c)).length < 3 ? 2 : 0);
+      return [...h].sort((a, b) => w(b) - w(a)).slice(0, 3);
+    },
+    swap() {
+      const x = [0, 1, 2, 3].map((p) => p ? this.botPass(p) : G.pass);
+      const from = (4 - G.dir) % 4;
+      group(`Hand ${G.round}, passing`);
+      log(`You passed ${x[0].map((c) => `[${c}]`).join(" ")} to ${NAME[G.dir]}`);
+      log(`${NAME[from]} passed you ${x[from].map((c) => `[${c}]`).join(" ")}`);
+      x.forEach((cs, p) => cs.forEach((c) => drop(G.h[p], c)));
+      x.forEach((cs, p) => G.h[(p + G.dir) % 4].push(...cs));
+      G.pass = [];
+      order(G.h[0], G);
+      this.go();
+    },
+    legal(p) {
+      const h = G.h[p], first = !G.played.length || G.played.length < 4 && G.trick.length === G.played.length;
+      if (!G.trick.length) {
+        if (first) return [mk(2, 2)];
+        const o = h.filter((c) => S(c) !== 1);
+        return G.played.some((c) => S(c) === 1) || !o.length ? h : o;
+      }
+      const f = follow2(h, G);
+      if (first && S(f[0]) !== 2) {
+        const o = f.filter((c) => !pts(c));
+        if (o.length) return o;
+      }
+      return f;
+    },
+    bot(p) {
+      var _a2, _b;
+      const L = this.legal(p), asc = [...L].sort((a, b) => R(a) - R(b)), hi = asc[asc.length - 1], Q = mk(0, 12), qOut = !G.played.includes(Q);
+      if (!G.trick.length) {
+        const o = asc.filter((c) => c !== Q && !(qOut && S(c) === 0 && R(c) > 12));
+        return (_a2 = o[0]) != null ? _a2 : asc[0];
+      }
+      const led = S(G.trick[0].c);
+      if (S(L[0]) !== led) {
+        const w = (c) => c === Q ? 99 : S(c) === 0 && R(c) > 12 && qOut ? 60 + R(c) : S(c) === 1 ? 20 + R(c) : R(c);
+        return [...L].sort((a, b) => w(b) - w(a))[0];
+      }
+      const top = R(best(G).c), last = G.trick.length === 3, under = asc.filter((c) => R(c) < top), safe = asc.filter((c) => c !== Q);
+      if (led === 0 && L.includes(Q) && top > 12) return Q;
+      const u = under.filter((c) => c !== Q);
+      if (G.played.length < 4) return hi;
+      if (last && !G.trick.some((t) => pts(t.c)) && safe.length) return safe[safe.length - 1];
+      if (u.length) return u[u.length - 1];
+      return last && safe.length ? safe[safe.length - 1] : (_b = safe[0]) != null ? _b : asc[0];
+    },
+    took(p, cs) {
+      G.got[p] += sum(cs.map(pts));
+    },
+    auto() {
+      return trickAuto(this);
+    },
+    score() {
+      const m = G.got.indexOf(26), d = m < 0 ? G.got : G.got.map((_, i) => i === m ? 0 : 26);
+      G.score = G.score.map((s, i) => s + d[i]);
+      G.sum = { head: m < 0 ? d[0] ? `You took ${d[0]} point${d[0] > 1 ? "s" : ""}` : "No points for you. Well done!" : m ? `${NAME[m]} shot the moon` : "You shot the moon!", line: "The lowest score wins.", rows: d.map((x, i) => [NAME[i], x, G.score[i]]) };
+      G.phase = "end";
+      if (G.score.some((x) => x >= G.o.to)) {
+        G.phase = "over";
+        const lo = Math.min(...G.score), w = G.score.indexOf(lo);
+        stat("hearts", !w);
+        G.win = w;
+        G.sum.head = w ? `${NAME[w]} wins the game` : "You win the game!";
+      }
+    },
+    info() {
+      return `<b>Your score: ${G.score[0]}</b><span>This hand: ${G.got[0]}</span>`;
+    },
+    tag: (p) => `Score ${G.score[p]}`,
+    scores: () => null,
+    msg() {
+      if (G.phase === "pass") {
+        const n = 3 - G.pass.length;
+        return n ? `Choose ${NUM(n)} ${n < 3 ? "more " : ""}card${n > 1 ? "s" : ""} to pass to ${NAME[G.dir]}.` : `Ready to pass to ${NAME[G.dir]}.`;
+      }
+      if (!G.turn && !G.played.length && G.sel == null) return "Your turn. Start with the 2 of clubs.";
+      return playMsg(this);
+    },
+    panel() {
+      return G.phase === "pass" && G.pass.length === 3 ? `<div class="pad">${btn("swap", "", "Pass these cards", "gold wide")}</div>` : "";
+    },
+    hint() {
+      if (G.phase === "pass") {
+        G.pass = this.botPass(0);
+        return "I would pass these three.";
+      }
+      return cardHint2(this);
+    },
+    rules: () => [
+      "Everyone plays for themselves. Try <b>not</b> to take hearts or the queen of spades.",
+      "<b>Passing.</b> Before most hands you choose three cards to give away. High cards are good ones to pass.",
+      "<b>Play.</b> The 2 of clubs starts. Follow the suit that was led if you can. If you can’t, play anything. The highest card of the suit led takes the trick.",
+      "You can’t lead a heart until one has been played on another suit. No points can be played on the first trick unless you have nothing else.",
+      "<b>Score.</b> Each heart is 1 point and the queen of spades is 13. Points are bad!",
+      "<b>Shooting the moon.</b> If one player takes every point, everyone else gets 26 instead.",
+      `The game ends when someone reaches ${store.set.hTo}. The lowest score wins.`
+    ]
+  };
+  const eights = {
+    title: "Crazy Eights",
+    cols: 7,
+    start() {
+      G = { wins: [0, 0, 0, 0], first: 0 };
+      this.deal();
+    },
+    deal() {
+      const d = shuffle(deck(2, 14)), h = deal(d, 5), stock = d.slice(20);
+      let i = stock.findIndex((c) => R(c) !== 8);
+      const top = stock.splice(i, 1)[0];
+      Object.assign(G, { h, stock, pile: [top], suit: S(top), turn: G.first, phase: "play", trump: 9, drew: false, idle: 0, sel: null, said: "" });
+      G.first = (G.first + 1) % 4;
+      order(G.h[0], G);
+      G.hand = (G.hand || 0) + 1;
+      group(`Hand ${G.hand}`);
+      log(`The first card was [${top}]`);
+    },
+    top: () => G.pile[G.pile.length - 1],
+    ok(c) {
+      return R(c) === 8 || S(c) === G.suit || R(c) === R(this.top());
+    },
+    legal(p) {
+      return G.h[p].filter((c) => this.ok(c));
+    },
+    put(p, c, s) {
+      drop(G.h[p], c);
+      G.pile.push(c);
+      G.suit = s != null ? s : S(c);
+      G.idle = 0;
+      G.sel = null;
+      G.drew = false;
+      G.said = `${NAME[p]} played the ${say(c)}${R(c) === 8 ? ` and chose ${SUIT[G.suit]}` : ""}.`;
+      log(`${NAME[p]} played [${c}]${R(c) === 8 ? ` and chose {${G.suit}} ${SUIT[G.suit]}` : ""}`);
+      if (!G.h[p].length) this.finish(p);
+      else G.turn = (p + 1) % 4;
+    },
+    finish(p) {
+      G.wins[p]++;
+      stat("eights", !p);
+      G.phase = "end";
+      G.win = p;
+      G.sum = { head: p ? `${NAME[p]} is out of cards` : "You win!", line: "Hands won so far:", rows: G.wins.map((w, i) => [NAME[i], null, w]) };
+      logSum();
+    },
+    take(p) {
+      if (!G.stock.length && G.pile.length > 1) {
+        const t = G.pile.pop();
+        G.stock = shuffle(G.pile);
+        G.pile = [t];
+      }
+      const c = G.stock.pop();
+      if (c != null) {
+        G.h[p].push(c);
+        if (!p) order(G.h[0], G);
+      }
+      G.drew = true;
+      G.said = `${NAME[p]} drew a card.`;
+      log(c == null ? `${NAME[p]} had no card to draw` : p ? `${NAME[p]} drew a card` : `You drew [${c}]`);
+      if (c == null || !this.ok(c)) this.skip(p, c);
+      else if (!p) note = `You drew the ${say(c)}. You can play it.`;
+    },
+    skip(p, c) {
+      G.drew = false;
+      G.sel = null;
+      G.turn = (p + 1) % 4;
+      if (!p && c != null) G.said = `You drew the ${say(c)}. It doesn’t fit.`;
+      G.idle = c == null ? G.idle + 1 : 0;
+      if (G.idle > 3) {
+        const n = G.h.map((h) => h.length);
+        this.finish(n.indexOf(Math.min(...n)));
+      }
+    },
+    bestSuit(p) {
+      const n = [0, 1, 2, 3].map((s) => G.h[p].filter((c) => S(c) === s && R(c) !== 8).length);
+      return n.indexOf(Math.max(...n));
+    },
+    bot(p) {
+      var _a2;
+      const L = this.legal(p), o = L.filter((c) => R(c) !== 8);
+      return (_a2 = o.sort((a, b) => R(b) - R(a))[0]) != null ? _a2 : L[0];
+    },
+    auto() {
+      if (G.phase !== "play" || !G.turn) return null;
+      return { wait: 1.5, go: () => {
+        const p = G.turn, c = this.bot(p);
+        if (c == null) this.take(p);
+        else this.put(p, c, R(c) === 8 ? this.bestSuit(p) : void 0);
+      } };
+    },
+    msg() {
+      if (G.turn) return `${G.said ? G.said + " " : ""}${NAME[G.turn]}’s turn…`;
+      if (G.sel != null) return `Tap the ${say(G.sel)} again to play it.`;
+      return `${G.said ? G.said + " " : ""}${this.legal(0).length ? "Your turn." : "Nothing fits. Tap the deck to draw."}`;
+    },
+    hint() {
+      if (!this.legal(0).length) return "Nothing fits. Tap the deck to draw a card.";
+      return cardHint2(this);
+    },
+    rules: () => [
+      "Be the first to get rid of all your cards.",
+      "<b>Your turn.</b> Play a card that matches the top card’s suit or its number.",
+      "<b>Eights are wild.</b> You can play an 8 at any time, and then you choose the suit.",
+      "If nothing fits, tap the deck to draw one card. If that card fits you may play it. If not, your turn ends."
+    ]
+  };
+  const worthOf = (c) => Math.min(10, R(c)), byRank = (a, b) => R(a) - R(b) || S(a) - S(b);
+  const without = (h, c) => h.filter((x) => x !== c);
+  const gin = {
+    title: "Gin Rummy",
+    cols: 6,
+    start() {
+      G = { score: [0, 0], dealer: Math.random() < 0.5 ? 0 : 1 };
+      this.deal();
+    },
+    deal() {
+      const d = shuffle(deck(1, 13));
+      G.dealer = 1 - G.dealer;
+      Object.assign(G, { h: [d.slice(0, 10), d.slice(10, 20)], pile: [d[20]], stock: d.slice(21), turn: 1 - G.dealer, phase: "draw", sel: null, took: null, fresh: null, said: "" });
+      G.hand = (G.hand || 0) + 1;
+      group(`Hand ${G.hand}`);
+      log(`The first card on the pile was [${d[20]}]`);
+    },
+    top: () => G.pile[G.pile.length - 1],
+    draw(p, up) {
+      const c = up ? G.pile.pop() : G.stock.pop();
+      G.h[p].push(c);
+      G.took = up ? c : null;
+      G.fresh = c;
+      G.phase = "discard";
+      log(up ? `${NAME[p * 2]} took [${c}] from the pile` : p ? "Rose drew from the deck" : `You drew [${c}] from the deck`);
+      if (p) G.said = up ? `Rose took the ${say(c)}. ` : "Rose drew from the deck. ";
+    },
+    best(p) {
+      const o = G.h[p].filter((c) => c !== G.took).map((c) => [arrange2(without(G.h[p], c)).pts, c]);
+      return o.sort((a, b) => a[0] - b[0] || worthOf(b[1]) - worthOf(a[1]))[0];
+    },
+    want(p) {
+      const c = this.top(), now = arrange2(G.h[p]).pts, h = [...G.h[p], c];
+      const a = arrange2(h);
+      return a.melds.some((m) => m.includes(c)) && Math.min(...G.h[p].map((x) => arrange2(without(h, x)).pts)) < now;
+    },
+    toss(p, c, knock) {
+      drop(G.h[p], c);
+      G.pile.push(c);
+      G.sel = null;
+      G.took = null;
+      G.fresh = null;
+      if (p) G.said += `Rose threw away the ${say(c)}. `;
+      log(`${NAME[p * 2]} threw away [${c}]`);
+      if (knock) {
+        log(`<b>${NAME[p * 2]} ${arrange2(G.h[p]).pts ? "knocked" : "called gin"}</b>`);
+        this.showdown(p);
+        logSum();
+        return;
+      }
+      if (G.stock.length <= 2) {
+        G.phase = "end";
+        G.sum = { head: "Nobody wins this hand", line: "The deck ran out, so there is no score.", rows: this.rows([0, 0]) };
+        logSum();
+        return;
+      }
+      G.turn = 1 - p;
+      G.phase = "draw";
+      if (!p) G.said = "";
+    },
+    rows: (d) => [["You", d[0], G.score[0]], ["Rose", d[1], G.score[1]]],
+    showdown(p) {
+      const q = 1 - p, a = arrange2(G.h[p]), b = arrange2(G.h[q]);
+      let loose = b.loose, d = [0, 0], head;
+      if (a.pts) {
+        const ms = a.melds.map((m) => [...m]);
+        let hit = true;
+        while (hit) {
+          hit = false;
+          for (const c of loose) {
+            const m = ms.find((m2) => R(m2[0]) === R(m2[1]) ? R(c) === R(m2[0]) : S(c) === S(m2[0]) && (R(c) === R(m2[0]) - 1 || R(c) === R(m2[m2.length - 1]) + 1));
+            if (m) {
+              m.push(c);
+              m.sort(byRank);
+              loose = without(loose, c);
+              hit = true;
+              break;
+            }
+          }
+        }
+      }
+      const lp = sum(loose.map(worthOf)), you = p === 0;
+      if (!a.pts) {
+        d[p] = lp + 25;
+        head = you ? "Gin! You win the hand" : "Rose has gin";
+      } else if (lp <= a.pts) {
+        d[q] = a.pts - lp + 25;
+        head = you ? "Rose undercut you" : "You undercut Rose!";
+      } else {
+        d[p] = lp - a.pts;
+        head = you ? "You win the hand!" : "Rose wins the hand";
+      }
+      G.score = [G.score[0] + d[0], G.score[1] + d[1]];
+      G.sum = { head, line: `Leftover points: ${you ? "you" : "Rose"} ${a.pts}, ${you ? "Rose" : "you"} ${lp}.`, rows: this.rows(d), show: arrange2(G.h[1]) };
+      G.phase = "end";
+      if (G.score.some((x) => x >= 100)) {
+        G.phase = "over";
+        G.win = G.score[0] >= 100 ? 0 : 1;
+        stat("gin", !G.win);
+        G.sum.head = G.win ? "Rose wins the game" : "You win the game!";
+      }
+    },
+    auto() {
+      if (G.turn !== 1) return null;
+      if (G.phase === "draw") return { wait: 1.3, go: () => this.draw(1, this.want(1)) };
+      if (G.phase === "discard") return { wait: 1.5, go: () => {
+        const [p, c] = this.best(1);
+        this.toss(1, c, p <= 10);
+      } };
+      return null;
+    },
+    msg() {
+      if (G.turn) return (G.said || "") + "Rose is thinking…";
+      if (G.phase === "draw") return `${G.said}Take a card from the deck or the pile.`;
+      if (G.sel != null) return `Throw away the ${say(G.sel)}?`;
+      return `You drew the ${say(G.fresh)}. Tap a card to throw away.`;
+    },
+    hint() {
+      if (G.phase === "draw") return this.want(0) ? `Take the ${say(this.top())} from the pile.` : "Draw from the deck.";
+      const [p, c] = this.best(0);
+      G.sel = c;
+      return `Throw away the ${say(c)}${p === 0 ? " and call gin!" : p <= 10 ? " and knock." : "."}`;
+    },
+    rules: () => [
+      "You play against Rose. Collect groups so that you have few leftover points.",
+      "<b>Groups</b> are three or four of the same number, or three or more in a row of the same suit. The ace is low.",
+      "<b>Your turn.</b> Take the top card of the deck or the pile. Then throw one card away. The app sorts your groups for you.",
+      "<b>Leftover points.</b> Cards not in a group count against you. Face cards are 10, aces are 1.",
+      "<b>Knocking.</b> With 10 points or less left over, you can knock to end the hand. The lower leftover count scores the difference. If Rose matches or beats you, she gets it plus 25.",
+      "<b>Gin.</b> Nothing left over earns 25 extra.",
+      "First to 100 wins."
+    ]
+  };
+  const red = (c) => S(c) & 1;
+  const klondike = {
+    title: "Solitaire",
+    start() {
+      const d = shuffle(deck(1, 13)), t = [];
+      for (let i = 0; i < 7; i++) {
+        const x = d.splice(0, i + 1);
+        t.push({ d: x.slice(0, i), u: x.slice(i) });
+      }
+      G = { draw: store.set.kDraw, b: { stock: d, waste: [], f: [[], [], [], []], t }, hist: [], moves: 0, phase: "play", sel: null, hint: null };
+    },
+    snap() {
+      G.hist.push(JSON.stringify(G.b));
+      if (G.hist.length > 120) G.hist.shift();
+    },
+    cards(src) {
+      const b = G.b;
+      if (src === "w") return b.waste.slice(-1);
+      if (src[0] === "f") return b.f[+src[1]].slice(-1);
+      const [i, j] = src.slice(1).split(".");
+      return b.t[i].u.slice(j);
+    },
+    dests(src) {
+      const b = G.b, cs = this.cards(src), c = cs[0];
+      if (c == null) return [];
+      const out = [];
+      if (cs.length === 1 && src[0] !== "f" && b.f[S(c)].length === R(c) - 1) out.push("f" + S(c));
+      let gap = false;
+      const from = src[0] === "t" ? src[1] : null, bare = from !== null && src.endsWith(".0") && !b.t[from].d.length;
+      b.t.forEach((t, i) => {
+        if (String(i) === from) return;
+        const top = t.u[t.u.length - 1];
+        if (top == null) {
+          if (R(c) === 13 && !gap && !bare) {
+            out.push("t" + i);
+            gap = true;
+          }
+        } else if (red(top) !== red(c) && R(top) === R(c) + 1) out.push("t" + i);
+      });
+      return out;
+    },
+    move(src, dst) {
+      this.snap();
+      const b = G.b, cs = this.cards(src);
+      if (src === "w") b.waste.pop();
+      else if (src[0] === "f") b.f[+src[1]].pop();
+      else {
+        const t = b.t[+src[1]];
+        t.u.length -= cs.length;
+        if (!t.u.length && t.d.length) t.u.push(t.d.pop());
+      }
+      if (dst[0] === "f") b.f[+dst[1]].push(...cs);
+      else b.t[+dst[1]].u.push(...cs);
+      G.moves++;
+      G.sel = null;
+      G.hint = null;
+      this.check();
+    },
+    check() {
+      if (G.b.f.every((f) => f.length === 13) && G.phase !== "over") {
+        G.phase = "over";
+        G.win = 0;
+        stat("klondike", true);
+        G.sum = { head: "You won!", line: `You finished in ${G.moves} moves.`, rows: [] };
+      }
+    },
+    turnCard() {
+      const b = G.b;
+      if (!b.stock.length && !b.waste.length) return;
+      this.snap();
+      G.sel = null;
+      G.hint = null;
+      G.moves++;
+      if (b.stock.length) for (let i = 0; i < G.draw && b.stock.length; i++) b.waste.push(b.stock.pop());
+      else b.stock = b.waste.splice(0).reverse();
+    },
+    undo() {
+      if (G.hist.length) {
+        G.b = JSON.parse(G.hist.pop());
+        G.sel = null;
+        G.hint = null;
+        G.run = false;
+        note = "Last move undone.";
+      } else note = "Nothing to undo yet.";
+    },
+    tap(src) {
+      if (G.sel === src) {
+        G.sel = null;
+        return;
+      }
+      const d = this.dests(src);
+      G.hint = null;
+      if (!d.length) {
+        G.sel = null;
+        note = `The ${say(this.cards(src)[0])} has nowhere to go right now.`;
+      } else if (d.length === 1 && store.set.taps !== 9) this.move(src, d[0]);
+      else {
+        G.sel = src;
+        note = "Tap one of the glowing spots.";
+      }
+    },
+    find() {
+      const b = G.b, lo = Math.min(...b.f.map((f) => f.length)), tops = b.t.map((t, i) => t.u.length ? `t${i}.${t.u.length - 1}` : null).filter(Boolean);
+      const srcs = [...b.waste.length ? ["w"] : [], ...tops], up = (s) => this.dests(s).find((d) => d[0] === "f");
+      for (const s of srcs) if (up(s) && R(this.cards(s)[0]) <= lo + 2) return [s, up(s)];
+      const order2 = b.t.map((t, i) => i).filter((i) => b.t[i].u.length).sort((x, y) => b.t[y].d.length - b.t[x].d.length);
+      const kings = [...b.waste, ...b.stock].some((c) => R(c) === 13) || b.t.some((t) => t.d.length && R(t.u[0]) === 13);
+      for (const i of order2) {
+        const s = `t${i}.0`, d = this.dests(s).find((d2) => d2[0] === "t");
+        if (d && (b.t[i].d.length || kings)) return [s, d];
+      }
+      if (b.waste.length) {
+        const d = this.dests("w").find((d2) => d2[0] === "t");
+        if (d) return ["w", d];
+      }
+      for (const s of srcs) if (up(s)) return [s, up(s)];
+      const fits = (c) => b.f[S(c)].length === R(c) - 1 || b.t.some((t) => {
+        const q = t.u[t.u.length - 1];
+        return q == null ? R(c) === 13 : red(q) !== red(c) && R(q) === R(c) + 1;
+      });
+      if ([...b.stock, ...b.waste].some(fits)) return "deck";
+      return null;
+    },
+    hint() {
+      const m = this.find();
+      if (!m) {
+        G.hint = null;
+        return "I can’t find a helpful move. Try Undo, or deal a new game.";
+      }
+      if (m === "deck") {
+        G.hint = ["s"];
+        return G.b.stock.length ? "Turn over a card from the deck." : "Turn the deck back over.";
+      }
+      G.hint = m;
+      const c = this.cards(m[0])[0];
+      return m[1][0] === "f" ? `Move the ${say(c)} up to its pile.` : `Move the ${say(c)} to the glowing spot.`;
+    },
+    ready: () => G.phase === "play" && G.b.t.every((t) => !t.d.length),
+    auto() {
+      if (!G.run || G.phase !== "play") return null;
+      return { wait: 0.08, go: () => {
+        const b = G.b;
+        for (const a of [...b.t.map((t) => t.u), b.waste]) {
+          const c = a[a.length - 1];
+          if (c != null && b.f[S(c)].length === R(c) - 1) {
+            b.f[S(c)].push(a.pop());
+            return this.check();
+          }
+        }
+        for (const a of [b.stock, b.waste]) for (const c of a) if (b.f[S(c)].length === R(c) - 1) {
+          drop(a, c);
+          b.f[S(c)].push(c);
+          return this.check();
+        }
+        G.run = false;
+      } };
+    },
+    msg() {
+      return G.run ? "Finishing up for you…" : this.ready() ? "Every card is face up. Nearly there!" : "Tap a card to move it, or drag it.";
+    },
+    rules: () => [
+      "Move all the cards to the four piles at the top left. Each pile is one suit, going up from ace to king.",
+      "<b>On the table,</b> build down in number, switching red and black. A black 6 goes on a red 7.",
+      "You can move a whole run of cards together. Only a king can go in an empty column.",
+      `<b>The deck</b> is at the top right. Tap it to turn over ${store.set.kDraw === 3 ? "three cards" : "a card"}. When it runs out, tap it to go through again.`,
+      "<b>Moving.</b> Tap a card and it goes where it fits. If it fits in more than one place, those spots glow and you choose. You can also drag cards.",
+      "Not every deal can be won, so don’t worry if you get stuck."
+    ]
+  };
+  const games = { euchre, klondike, hearts, spades, gin, eights };
+  const $ = (q) => document.querySelector(q);
+  const btn = (a, v, t, cl = "") => `<button class="b ${cl}" data-a="${a}" data-v="${v}">${t}</button>`;
+  const face = (c, o = {}) => {
+    var _a2;
+    return c == null ? "" : `<${o.a ? "button" : "div"} class="c s${S(c)} ${o.cl || ""}" ${o.a ? `data-a="${o.a}" data-v="${(_a2 = o.v) != null ? _a2 : c}"` : 'role="img"'} aria-label="${say(c)}${o.off ? ", can’t be played now" : ""}" ${o.st || ""}><i>${rk(c)}</i>${pip(S(c))}</${o.a ? "button" : "div"}>`;
+  };
+  const back = (o = {}) => `<${o.a ? "button" : "div"} class="c back ${o.cl || ""}" ${o.a ? `data-a="${o.a}" data-v=""` : ""} aria-label="${o.l || "Face-down card"}" ${o.st || ""}></${o.a ? "button" : "div"}>`;
+  const TILES = [["euchre", [mk(1, 11), mk(3, 11)], "Bid and play with a partner"], ["klondike", [mk(0, 13), mk(1, 12)], "The classic, one player"], ["hearts", [mk(1, 14), mk(0, 12)], "Don’t take the hearts"], ["spades", [mk(0, 14), mk(0, 13)], "Partners, spades are trump"], ["gin", [mk(3, 7), mk(3, 8)], "Collect sets and runs"], ["eights", [mk(2, 8), mk(3, 8)], "Match, or play an eight"]];
+  const picking = () => G.phase === "pass" || (G.phase === "toss" || G.phase === "give") && !G.turn;
+  const seat = (g, p) => `<div class="seat ${G.turn === p && G.phase !== "pass" ? "on" : ""}"><b>${NAME[p]}</b>${p === 2 && g !== hearts ? "<small>(Your Partner)</small>" : ""}<span>${g.tag(p)}</span></div>`;
+  const human = (g) => g === klondike ? !G.run : G.turn === 0 && !G.done || G.phase === "pass";
+  const pickRow = (k, label, opts) => `<fieldset><legend>${label}</legend>${opts.map(([v, t]) => `<button class="opt" data-a="set" data-v='${JSON.stringify([k, v])}' aria-pressed="${store.set[k] === v}">${t}</button>`).join("")}</fieldset>`;
+  const chips = (t) => t.replace(/\[(\d+)\]/g, (_, c) => `<span class="chip s${S(+c)}" role="img" aria-label="the ${say(+c)}">${rk(+c)}${pip(S(+c))}</span>`).replace(/\{(\d)\}/g, (_, x) => `<span class="chip s${x}">${pip(+x)}</span>`);
+  const sheets = {
+    settings: () => `<h2>Settings</h2>${pickRow("size", "Text size", [["large", "Large"], ["xl", "Extra large"]])}${pickRow("taps", "To play a card", [[2, "Tap twice"], [1, "Tap once"]])}${pickRow("speed", "Speed of the other players", [["slow", "Slow"], ["normal", "Normal"], ["fast", "Fast"]])}${pickRow("trick", "After each trick", [["auto", "Carry on by itself"], ["tap", "Wait until I tap"]])}
+  <h3>Bid Euchre house rules</h3>${pickRow("cMin", "Lowest bid", [1, 2, 3, 4].map((n) => [n, n]))}${pickRow("cNT", "No trump", [["same", "Same lowest bid"], ["plus", "One trick higher"], ["off", "Not used"]])}${pickRow("cCalls", "Playing alone", [["all", "Calls and moon"], ["moon", "Moon only"], ["off", "Not used"]])}${pickRow("cStick", "If everyone passes", [[false, "Deal again"], [true, "Dealer must bid"]])}${pickRow("cEnd", "Length of game", [["hands", "8 hands"], ["points", "First to 52"]])}
+  <h3>Other games</h3>${pickRow("kDraw", "Solitaire: turn over", [[1, "One card"], [3, "Three cards"]])}${pickRow("hTo", "Hearts: play to", [[50, 50], [100, 100]])}${pickRow("sTo", "Spades: play to", [[150, 150], [250, 250], [500, 500]])}<p>Rule changes start with your next new game.</p>${btn("close", "", "Done", "gold wide")}`,
+    menu: () => `<h2>${games[cur].title}</h2>${btn("sheet", "rules", "How to play", "light wide")}${btn("ask", "", "Start a new game", "light wide")}${btn("sheet", "settings", "Settings", "light wide")}${btn("home", "", "Back to all games", "light wide")}${btn("close", "", "Keep playing", "gold wide")}`,
+    rules: () => `<h2>How to play ${games[cur].title}</h2>${games[cur].rules().filter(Boolean).map((t) => `<p>${t}</p>`).join("")}${btn("close", "", "Got it", "gold wide")}`,
+    ask: () => `<h2>Start a new game?</h2><p>The game you are playing now will be lost.</p>${btn("close", "", "No, keep playing", "gold wide")}${btn("new", "", "Yes, start new", "light wide")}`,
+    log: () => {
+      var _a2;
+      return `<h2>What has happened</h2>${((_a2 = G.log) == null ? void 0 : _a2.length) ? "<p>The newest is at the top.</p>" + [...G.log].reverse().filter((x) => x[1].length).map(([t, l]) => `<div class="log"><h3>${t}</h3><ul>${l.map((x) => `<li>${chips(x)}</li>`).join("")}</ul></div>`).join("") : "<p>Nothing yet.</p>"}${btn("close", "", "Close log", "gold wide stay")}`;
+    },
+    suit: () => `<h2>Choose the suit</h2><div class="pad two">${[0, 1, 2, 3].map((s) => btn("wild", s, pip(s) + TR[s], "light")).join("")}</div>${btn("close", "", "Go back", "light wide")}`
+  };
+  const PACE = { slow: 2700, normal: 1800, fast: 900 };
+  const waiting = () => !!G && G.done && G.phase === "play" && store.set.trick === "tap" && window.__pace == null;
+  const A = {
+    open(v) {
+      cur = v;
+      G = store.games[v];
+      if (!G || G.phase === "over") games[v].start();
+    },
+    home() {
+      cur = null;
+      sheet = null;
+    },
+    sheet(v) {
+      sheet = v;
+    },
+    close() {
+      sheet = null;
+    },
+    ask() {
+      if (cur === "klondike" && !G.moves) games[cur].start();
+      else sheet = "ask";
+    },
+    new() {
+      sheet = null;
+      games[cur].start();
+    },
+    deal() {
+      games[cur].deal();
+    },
+    set(v) {
+      const [k, x] = JSON.parse(v);
+      store.set[k] = x;
+    },
+    bid(v) {
+      if (G.phase === "bid" && !G.turn) spades.call(0, +v);
+    },
+    number(v) {
+      G.pick = +v;
+    },
+    unpick() {
+      G.pick = null;
+    },
+    bidin(v) {
+      if (G.phase === "bid" && !G.turn && G.pick) euchre.say(0, { n: G.pick, t: +v });
+    },
+    call(v) {
+      if (G.phase === "bid" && !G.turn) euchre.say(0, v === "" ? null : { call: +v });
+    },
+    trump(v) {
+      if (G.phase === "trump" && !G.turn) euchre.name(+v);
+    },
+    swap() {
+      if (cur === "hearts") hearts.swap();
+      else if (G.pass.length === G.need) euchre[G.phase](0, [...G.pass]);
+    },
+    card(v) {
+      playMine2(+v);
+    },
+    next() {
+      if (waiting()) trickAuto(games[cur]).go();
+    },
+    hint() {
+      note = games[cur].hint();
+    },
+    take() {
+      if (G.turn || G.phase !== "play") return;
+      if (G.drew) note = "You already drew a card this turn.";
+      else if (eights.legal(0).length) note = "You have a card that fits. The lit cards can be played.";
+      else eights.take(0);
+    },
+    keep() {
+      if (!G.turn && G.drew) {
+        log("You kept it and ended your turn");
+        G.said = "";
+        G.drew = false;
+        G.sel = null;
+        G.idle = 0;
+        G.turn = 1;
+      }
+    },
+    wild(v) {
+      sheet = null;
+      eights.put(0, G.sel, +v);
+    },
+    gdraw() {
+      if (!G.turn && G.phase === "draw") gin.draw(0, false);
+    },
+    gtake() {
+      if (!G.turn && G.phase === "draw") gin.draw(0, true);
+    },
+    toss() {
+      gin.toss(0, G.sel);
+    },
+    knock() {
+      gin.toss(0, G.sel, true);
+    },
+    kturn() {
+      if (!G.run) klondike.turnCard();
+    },
+    undo() {
+      klondike.undo();
+    },
+    finish() {
+      klondike.snap();
+      G.run = true;
+      G.sel = null;
+    },
+    k(v) {
+      if (!G.run) klondike.tap(v);
+    },
+    kd(v) {
+      if (G.sel) klondike.move(G.sel, v);
+    }
+  };
+  let dragged = false;
+  document.addEventListener("click", (e) => {
+    if (dragged) {
+      dragged = false;
+      return;
+    }
+    let el = e.target.closest("[data-a]");
+    if (!el) return;
+    const spot = G && cur === "klondike" && G.sel && el.closest('[data-a="kd"]');
+    if (spot) el = spot;
+    note = "";
+    A[el.dataset.a](el.dataset.v);
+    loop2();
+  });
+  let dr = null;
+  document.addEventListener("pointerdown", (e) => {
+    dragged = false;
+    const el = e.target.closest('[data-a="k"]');
+    if (cur !== "klondike" || !el || G.run) return;
+    dr = { src: el.dataset.v, x: e.clientX, y: e.clientY, el };
+  });
+  document.addEventListener("pointermove", (e) => {
+    if (!dr) return;
+    const dx = e.clientX - dr.x, dy = e.clientY - dr.y;
+    if (!dr.on) {
+      if (Math.hypot(dx, dy) < 10) return;
+      dr.on = true;
+      dr.els = [dr.el];
+      if (dr.src[0] === "t") for (let n = dr.el.nextElementSibling; n; n = n.nextElementSibling) dr.els.push(n);
+      dr.els.forEach((x) => x.classList.add("drag"));
+      dr.el.parentElement.classList.add("lift");
+    }
+    dr.els.forEach((x) => {
+      x.style.transform = `translate(${dx}px,${dy}px)`;
+    });
+  });
+  const dropIt = (e) => {
+    if (!dr) return;
+    const d = dr;
+    dr = null;
+    if (!d.on) return;
+    dragged = true;
+    setTimeout(() => {
+      dragged = false;
+    }, 60);
+    const r = d.el.getBoundingClientRect(), hit = [...document.querySelectorAll("[data-d]")].map((x) => {
+      var _a2;
+      const q = x.getBoundingClientRect(), last = ((_a2 = x.lastElementChild) == null ? void 0 : _a2.classList.contains("c")) ? x.lastElementChild.getBoundingClientRect() : q;
+      return [Math.min(r.right, q.right) - Math.max(r.left, q.left), x.dataset.d, q, last];
+    });
+    const ok = klondike.dests(d.src), c = klondike.cards(d.src)[0];
+    note = "";
+    const gap = (x) => x[1][0] === "t" && R(c) === 13 && !G.b.t[+x[1][1]].u.length && ok.some((o) => o[0] === "t");
+    const t = e.type === "pointerup" && hit.filter((x) => x[0] > 6 && (ok.includes(x[1]) || gap(x)) && (x[1][0] === "f" ? r.top < x[2].bottom : r.bottom > x[2].top + 10)).sort((a, b) => b[0] - a[0])[0];
+    if (t) klondike.move(d.src, t[1]);
+    loop2();
+  };
+  document.addEventListener("pointerup", dropIt);
+  document.addEventListener("pointercancel", dropIt);
+  addEventListener("resize", () => {
+    if (cur === "klondike") fan2();
+  });
+  window.cardTable = { games, get G() {
+    return G;
+  }, set G(x) {
+    G = x;
+  }, store, open: (v) => {
+    A.open(v);
+    loop2();
+  }, lay: lay2, arrange: arrange2, loop: loop2, setSheet: (s) => {
+    sheet = s;
+  } };
+  loop2();
 }
 
 </script>
